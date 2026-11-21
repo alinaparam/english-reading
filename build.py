@@ -24,6 +24,10 @@ CSS = open(os.path.join(ROOT, "src", "isaac.css"), encoding="utf-8").read()
 PAGE = open(os.path.join(ROOT, "src", "page.html"), encoding="utf-8").read()
 LIB = open(os.path.join(ROOT, "src", "library.html"), encoding="utf-8").read()
 
+THEMES = {}
+for t in glob.glob(os.path.join(ROOT, "src", "theme-*.css")):
+    THEMES[os.path.basename(t)[6:-4]] = open(t, encoding="utf-8").read()
+FONTS = {None: "Patrick+Hand&family=Pirata+One", "noir": "Special+Elite&family=Courier+Prime:ital,wght@0,400;0,700;1,400"}
 cards = []
 MODS = [load(p) for p in sorted(glob.glob(os.path.join(ROOT, "src", "*.py")))]
 ALL = {}
@@ -33,7 +37,7 @@ for m in sorted(MODS, key=lambda m: m.ARTICLE.get("order", 0)):
     paras = "".join(f"<p>{wrap(t, D, missing)}</p>" for t in A["paras"])
     sp = "".join(f'<li>{wrap(q, D, missing)}<div class="rec"><button class="recbtn">🎙 Record my answer</button><audio controls hidden></audio></div></li>' for q in A["speaking"]) or '<li class="soon">The questions are coming soon…</li>'
     src = " · ".join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in A["sources"])
-    html = (PAGE.replace("__CSS__", CSS).replace("__TITLE__", H.escape(A["title"])).replace("__TAG__", A["tag"]).replace("__DATE__", A["date"])
+    html = (PAGE.replace("__CSS__", CSS + THEMES.get(A.get("theme"), "")).replace("__BODY__", "theme-" + A.get("theme", "isaac")).replace("__FONTS__", FONTS.get(A.get("theme"), FONTS[None])).replace("__TITLE__", H.escape(A["title"])).replace("__TAG__", A["tag"]).replace("__DATE__", A["date"])
             .replace("__LEVEL__", A["level"]).replace("__PARAS__", paras).replace("__SPEAK__", sp).replace("__RULES__", A.get("rules", "")).replace("__SOURCES__", src).replace("__WORDS__", str(len(" ".join(A["paras"]).split()))))
     d = os.path.join(ROOT, "articles", A["slug"]); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(html)

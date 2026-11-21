@@ -1,0 +1,30 @@
+/* theme: 1948 case file */
+body.theme-noir{--bg:#14181b;--bg2:#1d2328;--paper:#eadfc0;--ink:#2a2620;--blood:#a8281f;--blood2:#6e3a2e;--tear:#9bb6c2;--gold:#d3b36a;--muted:#8d9aa0;
+ font-family:'Courier Prime','Courier New',monospace;font-size:18px;
+ background:radial-gradient(ellipse at 50% -10%,#2d373d 0,var(--bg) 62%) fixed}
+.theme-noir body::before,body.theme-noir::before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);opacity:1}
+.theme-noir h1,.theme-noir h2,.theme-noir h3,.theme-noir summary,.theme-noir .sheet .en{font-family:'Special Elite','Courier New',monospace;letter-spacing:.01em}
+.theme-noir h1{font-size:clamp(30px,7vw,50px);text-transform:uppercase;text-shadow:none;color:var(--paper);letter-spacing:.04em;line-height:1.1}
+.theme-noir header.top .hearts,.theme-noir .drip{display:none}
+.theme-noir header.top{text-align:left;padding-top:30px;border-bottom:3px double var(--blood2);padding-bottom:16px;margin-bottom:6px}
+.theme-noir .meta{justify-content:flex-start}
+.theme-noir .chip{background:transparent;border:2px solid var(--blood);color:var(--blood);border-radius:3px;text-transform:uppercase;letter-spacing:.08em;padding:0 8px;font-weight:700}
+.theme-noir .stamp{display:inline-block;margin-top:12px;border:3px solid var(--blood);color:var(--blood);padding:2px 12px;font-family:'Special Elite',monospace;font-size:17px;letter-spacing:.14em;transform:rotate(-3deg);opacity:.9;border-radius:3px}
+.theme-noir .back{display:block}
+.theme-noir article.paper{background:#eadfc0 repeating-linear-gradient(0deg,rgba(120,90,40,.06) 0 1px,transparent 1px 28px);border-radius:2px;box-shadow:0 0 0 1px #b9a77a,10px 12px 0 rgba(0,0,0,.4);transform:rotate(.15deg);position:relative}
+.theme-noir article.paper::before{content:"";position:absolute;left:-10px;top:-10px;width:70px;height:26px;background:rgba(190,170,110,.7);transform:rotate(-8deg)}
+.theme-noir article.paper p{font-size:19px;line-height:1.7}
+.theme-noir article.paper p:first-child::first-letter{font-family:'Special Elite',monospace;color:var(--blood)}
+.theme-noir mark.g{background:rgba(168,40,31,.13);border-bottom:2px solid var(--blood)}
+.theme-noir .w.on{background:var(--blood);color:#fff}
+.theme-noir details.rules{border:2px dashed var(--blood2);border-radius:4px;background:var(--bg2)}
+.theme-noir details.rules summary{font-size:24px;text-transform:uppercase;letter-spacing:.05em}
+.theme-noir details.rules p{font-size:16px}
+.theme-noir section.box h2{text-transform:uppercase;letter-spacing:.06em;font-size:26px}
+.theme-noir section.box h2::before{width:14px;height:22px;background:var(--blood);clip-path:none;border-radius:2px;transform:rotate(12deg)}
+.theme-noir ol.q li{border-radius:3px;border:2px solid var(--blood2);background:var(--bg2)}
+.theme-noir ol.q li::before{border-radius:3px;font-family:'Special Elite',monospace}
+.theme-noir .sheet{border:2px solid var(--gold);border-radius:4px;background:#0e1214}
+.theme-noir button{border-radius:3px;background:var(--blood2);border-color:var(--gold);color:var(--paper);font-family:'Courier Prime',monospace}
+.theme-noir button.ghost{background:transparent}
+.theme-noir .hint{color:var(--gold)}
