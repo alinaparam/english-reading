@@ -1,0 +1,11 @@
+<svg viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Game controller and a heart">
+<defs><radialGradient id="g1" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff6b57" stop-opacity=".55"/><stop offset="1" stop-color="#ff6b57" stop-opacity="0"/></radialGradient>
+<linearGradient id="b1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3360"/><stop offset="1" stop-color="#241f3d"/></linearGradient></defs>
+<circle cx="200" cy="165" r="150" fill="url(#g1)"/>
+<path d="M200 98c-14-30-58-22-58 10 0 26 28 44 58 66 30-22 58-40 58-66 0-32-44-40-58-10z" fill="#ff6b57" stroke="#1a0d0b" stroke-width="5" stroke-linejoin="round" transform="translate(0,-42) scale(1)"/>
+<path d="M92 190c-26 4-46 40-40 82 3 20 22 26 36 12l28-30h112l28 30c14 14 33 8 36-12 6-42-14-78-40-82-8-1-14-2-20-2H112c-6 0-12 1-20 2z" fill="url(#b1)" stroke="#f1ecf7" stroke-width="4" stroke-linejoin="round" transform="translate(0,-14)"/>
+<g fill="#f1ecf7"><rect x="112" y="192" width="14" height="40" rx="3"/><rect x="99" y="205" width="40" height="14" rx="3"/></g>
+<circle cx="278" cy="198" r="9" fill="#ffc24d"/><circle cx="304" cy="178" r="9" fill="#ff6b57"/><circle cx="256" cy="178" r="9" fill="#9fb4ff"/><circle cx="282" cy="158" r="9" fill="#7be0a8"/>
+<path d="M174 220c0 0 2 24 26 24s26-24 26-24" fill="none" stroke="#f1ecf7" stroke-width="3" opacity=".35"/>
+<path d="M322 86c8 14 8 22 0 28-8-6-8-14 0-28z" fill="#9fc6e8" stroke="#f1ecf7" stroke-width="2"/>
+</svg>

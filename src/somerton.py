@@ -13,11 +13,13 @@ RULES = """<details class="rules" open><summary>Quick refresh: 3 rules</summary>
 ARTICLE = {
  "slug": "somerton-man",
  "order": 2,
- "theme": "noir",
+ "theme": "paper", "hero": "paper", "cardlabel": "FILE 1948 · SOMERTON BEACH",
+ "h1": "The man who<br><em>left no name</em>",
+ "timeline": [["1948", "man found on Somerton Beach"], ["1948", "labels cut from his clothes"], ["1948", "“Tamam Shud” scrap found"], ["2022", "a possible name is announced"], ["today", "still not officially confirmed"]],
  "title": "The Man Who Left No Name",
  "date": "21 November 2026",
  "level": "C1",
- "tag": "True crime · Case file 1948",
+ "tag": "True crime · Case file",
  "intro": "A well-dressed stranger, a torn scrap of paper and a code nobody has cracked: the Somerton Man.",
  "rules": RULES,
  "paras": [

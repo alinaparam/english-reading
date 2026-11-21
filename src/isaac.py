@@ -1,9 +1,11 @@
 ARTICLE = {
- "slug": "isaac-goes-online",
+ "slug": "isaac-goes-online", "theme": "ember", "hero": "ember", "cardlabel": "NEWS · 19 NOV 2026",
+ "h1": "Isaac goes<br><em>online</em> on consoles",
+ "timeline": [["2011", "the original game"], ["2014", "Rebirth"], ["2021", "Repentance"], ["Dec 2024", "online co-op in beta on PC"], ["19 Nov 2026", "PS5, Xbox, Switch 2"]],
  "title": "Isaac Goes Online on Consoles",
  "date": "13 November 2026",
  "level": "B2",
- "tag": "Gaming news",
+ "tag": "Gaming news · Nov 2026",
  "intro": "The Binding of Isaac: Repentance+ Online arrives on PS5, Xbox and Switch 2 on November 19.",
  "paras": [
   "The Binding of Isaac is coming to consoles in a brand-new way. On November 19, 2026, a version called Repentance+ Online will launch on PlayStation 5, Xbox Series X/S and Nintendo Switch 2. The date is a big deal, because it is also the release day of GTA VI, so this small roguelike will compete with one of the biggest games ever made.",
