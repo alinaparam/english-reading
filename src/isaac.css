@@ -52,3 +52,10 @@ a{color:var(--tear)}
 .card .lv{position:absolute;right:16px;top:14px;background:var(--blood);color:var(--paper);border-radius:999px;padding:0 12px;font-size:16px}
 @media(max-width:560px){body{font-size:19px}article.paper{padding:20px 16px}article.paper p{font-size:20px}}
 .rec{margin-top:8px}.rec audio{width:100%;margin-top:8px}.recbtn.live{background:var(--blood);animation:pulse 1s infinite}@keyframes pulse{50%{opacity:.6}}
+mark.g{background:rgba(179,32,31,.16);color:inherit;border-bottom:2px solid var(--blood);padding:0 1px;border-radius:2px}
+details.rules{background:var(--bg2);border:2px solid var(--blood2);border-radius:14px;padding:6px 18px 12px;margin:18px 0}
+details.rules summary{cursor:pointer;font-family:'Pirata One',serif;font-size:28px;padding:6px 0}
+details.rules h3{font-size:22px;margin:14px 0 4px;color:var(--gold)}
+details.rules p{margin:3px 0;font-size:18px}
+details.rules .ex{color:var(--tear)}
+details.rules b{color:#f6d6d2}
