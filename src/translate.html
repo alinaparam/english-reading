@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__ · Reading Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,700;1,6..72,700&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+<style>__CSS__
+.tr{max-width:760px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.chip{background:var(--banner);color:var(--bannerink);border-radius:999px;padding:3px 12px;font:600 13.5px 'Inter',sans-serif}
+.chip.s{background:var(--ink);color:var(--bg)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;margin-top:18px;border-bottom:1px solid var(--faint);display:flex;align-items:center;gap:12px;font:700 13px 'JetBrains Mono',monospace}
+.bar .track{flex:1;height:8px;border-radius:99px;background:var(--faint);overflow:hidden}
+.bar .fill{height:100%;width:0;background:var(--accent);transition:width .3s}
+details.full{margin:16px 0;background:var(--paper);border:1px solid var(--faint);border-radius:12px;padding:12px 16px}
+details.full summary{cursor:pointer;font-weight:700}
+details.full p{font:400 19px/1.65 'Newsreader',Georgia,serif;margin:10px 0 0}
+.sent{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0;box-shadow:4px 4px 0 var(--line)}
+.sent.ok{border-color:#3f8f5b;box-shadow:4px 4px 0 #3f8f5b}
+.sent .no{font:700 12px 'JetBrains Mono',monospace;color:var(--soft)}
+.sent .ru{font:400 22px/1.45 'Newsreader',Georgia,serif;margin:4px 0 8px}
+.sent .use{font:600 13.5px 'Inter',sans-serif;color:var(--accent)}
+.sent textarea{width:100%;min-height:62px;margin:10px 0 8px;font:400 18px/1.45 'Newsreader',Georgia,serif;padding:10px 12px;border:2px solid var(--faint);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
+.sent textarea:focus{outline:none;border-color:var(--accent)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button{font:700 14px 'Inter',sans-serif;border:2px solid var(--line);background:var(--btn);color:var(--btnink);border-radius:9px;padding:7px 14px;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+.fb{margin-top:12px;font-size:15.5px}
+.fb .head{font-weight:700;margin-bottom:6px}
+.fb .good{color:#2f7a4a}.fb .meh{color:#a8700a}.fb .bad{color:#b3261e}
+.diff{font:400 19px/1.7 'Newsreader',Georgia,serif;background:var(--bg);border-radius:10px;padding:8px 12px}
+.diff s{color:#b3261e;background:rgba(179,38,30,.12);text-decoration:line-through;padding:0 2px;border-radius:3px}
+.diff i{font-style:normal;color:#2f7a4a;background:rgba(63,143,91,.16);padding:0 3px;border-radius:3px;font-weight:700}
+.checks{list-style:none;padding:0;margin:8px 0}
+.checks li{margin:2px 0}
+.tip{color:var(--soft);font-size:14.5px;margin-top:6px}
+.ans{margin-top:8px;font:400 19px/1.55 'Newsreader',Georgia,serif;background:var(--banner);color:var(--bannerink);border-radius:10px;padding:8px 12px}
+.ans small{display:block;font:13px 'Inter',sans-serif;opacity:.8;margin-top:4px}
+</style></head><body class="t-paper">
+<div class="wrap tr">
+<a class="back" href="../../index.html">← all articles</a><br>
+<span class="pill">__TAG__</span>
+<h1 style="font-size:clamp(36px,8vw,62px)">__TITLE__</h1>
+<p class="lede">__LEDE__</p>
+<div class="meta">Translate · <b>__LEVEL__</b> · __COUNT__ sentences</div>
+<div class="chips" id="chips"></div>
+<details class="full"><summary>Read the whole story in Russian</summary><p>__FULL__</p></details>
+<div class="bar"><span id="cnt">0 / __COUNT__</span><div class="track"><div class="fill" id="fill"></div></div><button class="ghost" id="reset">Reset</button></div>
+<div id="list"></div>
+</div>
+<script>
+const T = __DATA__;
+(function () {
+  const KEY = 'tr-' + T.slug;
+  const $ = (s, r) => (r || document).querySelector(s);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let S = {}; try { S = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+  function norm(s) {
+    s = String(s).toLowerCase().replace(/[’‘`]/g, "'")
+      .replace(/\bcan't\b/g, 'can not').replace(/\bcannot\b/g, 'can not').replace(/\bwon't\b/g, 'will not')
+      .replace(/n't\b/g, ' not').replace(/'ll\b/g, ' will').replace(/'ve\b/g, ' have').replace(/'re\b/g, ' are').replace(/'m\b/g, ' am')
+      .replace(/\b(it|that|there|what|she|he)'s\b/g, '$1 is')
+      .replace(/[-–—]/g, ' ').replace(/[^a-z0-9' ]+/g, ' ')
+      .replace(/\brealiz/g, 'realis').replace(/\borganiz/g, 'organis').replace(/\bpractice\b/g, 'practise').replace(/\bgotten\b/g, 'got').replace(/\bpractic(e)d\b/g, 'practised');
+    return s.replace(/\s+/g, ' ').trim();
+  }
+  // expand "{a|b|} ..." patterns into normalised strings
+  function expand(p, cap) {
+    const parts = p.split(/(\{[^}]*\})/).filter(x => x !== '');
+    let outs = [''];
+    for (const part of parts) {
+      const opts = part[0] === '{' ? part.slice(1, -1).split('|') : [part];
+      const next = [];
+      for (const o of outs) for (const x of opts) { next.push(o + x); if (next.length > cap) break; }
+      outs = next; if (outs.length > cap) outs.length = cap;
+    }
+    return outs.map(norm);
+  }
+  const cache = {};
+  function variants(i) {
+    if (cache[i]) return cache[i];
+    const it = T.items[i], tgt = new Set(), alt = new Set();
+    it.pats.forEach(p => expand(p, 20000).forEach(x => tgt.add(x)));
+    (it.alt || []).forEach(p => expand(p, 20000).forEach(x => alt.add(x)));
+    return cache[i] = { tgt, alt };
+  }
+  function lcs(a, b) {
+    const n = a.length, m = b.length, d = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) d[i][j] = a[i] === b[j] ? d[i + 1][j + 1] + 1 : Math.max(d[i + 1][j], d[i][j + 1]);
+    return d;
+  }
+  function closest(u, set) {
+    const ua = u.split(' '); let best = null, bs = -1;
+    for (const v of set) { const va = v.split(' '); const l = lcs(ua, va)[0][0]; const sc = l * 2 - Math.abs(va.length - ua.length) * 0.1 - (ua.length - l) * 0.05; if (sc > bs) { bs = sc; best = v; } }
+    return best;
+  }
+  function diff(u, v) {
+    const a = u.split(' '), b = v.split(' '), d = lcs(a, b); let i = 0, j = 0; const out = [];
+    while (i < a.length || j < b.length) {
+      if (i < a.length && j < b.length && a[i] === b[j]) { out.push(esc(a[i])); i++; j++; }
+      else if (j < b.length && (i >= a.length || d[i][j + 1] >= d[i + 1][j])) { out.push('<i>' + esc(b[j]) + '</i>'); j++; }
+      else { out.push('<s>' + esc(a[i]) + '</s>'); i++; }
+    }
+    return out.join(' ');
+  }
+
+  const list = $('#list');
+  T.words.forEach(w => $('#chips').insertAdjacentHTML('beforeend', '<span class="chip">' + esc(w) + '</span>'));
+  T.structs.forEach(w => $('#chips').insertAdjacentHTML('beforeend', '<span class="chip s">' + esc(w) + '</span>'));
+
+  function progress() {
+    const n = T.items.filter((_, i) => S['ok' + i]).length;
+    $('#cnt').textContent = n + ' / ' + T.items.length; $('#fill').style.width = (n / T.items.length * 100) + '%';
+  }
+  T.items.forEach((it, i) => {
+    const el = document.createElement('div'); el.className = 'sent';
+    el.innerHTML = '<div class="no">SENTENCE ' + (i + 1) + '</div><div class="ru">' + esc(it.ru) + '</div><div class="use">Use: ' + esc(it.use) + '</div>' +
+      '<textarea placeholder="Write the English translation…" spellcheck="false"></textarea><div class="row"><button class="chk">Check</button><button class="ghost shw">Show answer</button></div><div class="fb"></div>';
+    const ta = $('textarea', el), fb = $('.fb', el);
+    ta.value = S['a' + i] || ''; if (S['ok' + i]) el.classList.add('ok');
+    function check() {
+      const raw = ta.value.trim(); if (!raw) { fb.innerHTML = '<div class="meh">Write your translation first.</div>'; return; }
+      S['a' + i] = raw; const u = norm(raw), V = variants(i);
+      const checks = (it.must || []).map(([label, re]) => [label, new RegExp(re).test(u)]);
+      const warns = (it.warn || []).filter(([re]) => new RegExp(re).test(' ' + u + ' ')).map(x => x[1]);
+      const warnHtml = warns.map(w => '<div class="tip">ℹ️ ' + esc(w) + '</div>').join('');
+      if (V.tgt.has(u)) { S['ok' + i] = 1; el.classList.add('ok'); fb.innerHTML = '<div class="head good">✅ Correct! Target structure used.</div>' + warnHtml; }
+      else if (V.alt.has(u)) { fb.innerHTML = '<div class="head meh">⚠️ Your translation is correct, but it does not use the target structure.</div><div class="tip">Try again with: <b>' + esc(it.use) + '</b></div>' + (it.tip ? '<div class="tip">' + esc(it.tip) + '</div>' : ''); }
+      else {
+        const base = closest(u, V.tgt.size ? V.tgt : V.alt);
+        fb.innerHTML = '<div class="head bad">❌ Not yet. Here is what differs from the closest accepted version:</div><div class="diff">' + diff(u, base) + '</div>' +
+          '<div class="tip"><s style="color:#b3261e">red</s> = extra or wrong · <i style="color:#2f7a4a;font-style:normal;font-weight:700">green</i> = missing</div>' +
+          '<ul class="checks">' + checks.map(([l, ok]) => '<li>' + (ok ? '✅' : '❌') + ' ' + esc(l) + '</li>').join('') + '</ul>' + (it.tip ? '<div class="tip">' + esc(it.tip) + '</div>' : '');
+      }
+      save(); progress();
+    }
+    $('.chk', el).onclick = check;
+    ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); check(); } });
+    ta.addEventListener('input', () => { S['a' + i] = ta.value; save(); });
+    $('.shw', el).onclick = () => { const V = variants(i); fb.innerHTML = '<div class="ans">' + esc(it.model) + '<small>' + (V.tgt.size - 1) + ' more versions are accepted (other synonyms and word orders).</small></div>'; };
+    list.append(el);
+  });
+  $('#reset').onclick = () => { if (confirm('Clear all your answers?')) { S = {}; save(); location.reload(); } };
+  progress();
+})();
+</script></body></html>

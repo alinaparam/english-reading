@@ -42,4 +42,25 @@ for m in sorted(MODS, key=lambda m: m.ARTICLE.get("order", 0)):
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(html)
     cards.append(f'<a class="card" href="articles/{A["slug"]}/index.html"><span class="lv">{A["level"]}</span><h2>{H.escape(A["title"])}</h2><p>{H.escape(A["intro"])}</p><small>{A["tag"]} · {A["date"]}</small></a>')
     print(A["slug"], "missing:", sorted(missing))
+
+# translation tasks: src/tr/*.py (TR dict) -> articles/<slug>/index.html
+import json, itertools
+TRT = rd("src", "translate.html")
+def count(p):
+    n = 1
+    for g in re.findall(r"\{([^}]*)\}", p): n *= len(g.split("|"))
+    return n
+for p in sorted(glob.glob(os.path.join(ROOT, "src", "tr", "*.py"))):
+    T = load(p).TR
+    for i, it in enumerate(T["items"]):
+        tot = sum(count(x) for x in it["pats"] + it.get("alt", []))
+        if tot > 15000: print("WARNING too many variants", T["slug"], i + 1, tot)
+    data = json.dumps({k: T[k] for k in ("slug", "words", "structs")} | {"items": [{k: (v if k != "must" else [list(x) for x in v]) for k, v in it.items()} for it in T["items"]]}, ensure_ascii=False).replace("</", "<\/")
+    html = TRT
+    for k, v in {"__CSS__": CSS, "__TITLE__": H.escape(T["title"]), "__TAG__": T["tag"], "__LEDE__": H.escape(T["intro"]), "__LEVEL__": T["level"], "__COUNT__": str(len(T["items"])),
+                 "__FULL__": H.escape(" ".join(it["ru"] for it in T["items"])), "__DATA__": data}.items(): html = html.replace(k, v)
+    d = os.path.join(ROOT, "articles", T["slug"]); os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(html)
+    cards.append(f'<a class="card" href="articles/{T["slug"]}/index.html"><span class="lv">{T["level"]}</span><h2>{H.escape(T["title"])}</h2><p>{H.escape(T["intro"])}</p><small>{T["tag"]} · {T["date"]}</small></a>')
+    print(T["slug"], "built,", len(T["items"]), "sentences")
 open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(LIB.replace("__CSS__", CSS).replace("__CARDS__", "\n".join(reversed(cards))))

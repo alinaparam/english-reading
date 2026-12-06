@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anna&#x27;s First Conference · Reading Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,700;1,6..72,700&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+<style>:root{--bg:#f3efe6;--paper:#fffdf8;--ink:#1c1b1a;--soft:#5d5a55;--line:#1c1b1a;--faint:rgba(28,27,26,.14);--accent:#d9432b;--accent-ink:#fff;--mark:rgba(217,67,43,.15);--hl:#f6c21d;--banner:#fbecc0;--bannerink:#4a3a00;--btn:#1c1b1a;--btnink:#fff;--sheet:#1c1b1a;--sheetink:#fff;--cardlabel:#1c1b1a;--cardlabelink:#fff}
+body.t-ember{--bg:#0d0b16;--paper:#171426;--ink:#f1ecf7;--soft:#a79fbd;--line:#2d2842;--faint:rgba(255,255,255,.1);--accent:#ff6b57;--accent-ink:#1a0d0b;--mark:rgba(255,107,87,.22);--hl:#ffc24d;--banner:#1d1a33;--bannerink:#d7d0ee;--btn:#ff6b57;--btnink:#1a0d0b;--sheet:#241f3b;--sheetink:#f1ecf7;--cardlabel:#ff6b57;--cardlabelink:#1a0d0b}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.5}
+body.t-ember{background:radial-gradient(ellipse at 70% -10%,#2a1e45 0,var(--bg) 55%) fixed}
+.wrap{max-width:1040px;margin:0 auto;padding:30px 20px 140px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);font:700 13px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;padding:8px 14px;border-radius:8px}
+body.t-ember .pill{background:transparent;border:1px solid var(--accent);color:var(--hl)}
+.pill::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:center;margin-top:14px}
+h1{font:800 clamp(40px,7.6vw,84px)/.98 'Space Grotesk','Inter',sans-serif;letter-spacing:-.02em;margin:14px 0 18px}
+h1 em{font-style:normal;color:var(--accent)}
+body.t-paper h1{font:700 clamp(40px,7vw,78px)/1 'Newsreader',Georgia,serif;letter-spacing:-.025em}
+body.t-paper h1 em{font-style:italic}
+.lede{font:400 21px/1.6 'Newsreader',Georgia,serif;color:var(--soft);max-width:520px;margin:0 0 16px}
+.meta{font:400 13.5px 'JetBrains Mono',monospace;color:var(--soft)}
+.meta b{color:var(--accent);font-weight:700}
+.heroart{display:flex;justify-content:center}
+.heroart svg{width:100%;max-width:400px;height:auto;filter:drop-shadow(0 20px 28px rgba(0,0,0,.18))}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:30px 0 18px;border-top:2px solid var(--line);border-bottom:1px solid var(--faint)}
+.tl div{padding:12px 14px 14px;border-left:1px dashed var(--faint);font-size:14px;color:var(--soft)}
+.tl div:first-child{border-left:0;padding-left:2px}
+.tl b{display:block;font:800 19px 'Space Grotesk',sans-serif;color:var(--accent)}
+.banner{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--banner);color:var(--bannerink);border-radius:12px;padding:14px 18px;margin:18px 0;border-left:5px solid var(--hl);font-size:15.5px}
+body.t-paper .banner{border-left-color:var(--accent)}
+details.rules{background:var(--paper);border:1px solid var(--faint);border-radius:16px;padding:6px 22px 14px;margin:18px 0}
+details.rules summary{cursor:pointer;font:700 17px 'Space Grotesk',sans-serif;padding:12px 0;list-style:none;display:flex;align-items:center;gap:10px}
+details.rules summary::before{content:"+";display:grid;place-items:center;width:24px;height:24px;border-radius:6px;background:var(--accent);color:var(--accent-ink);font-weight:800}
+details.rules[open] summary::before{content:"−"}
+details.rules h3{font:700 15px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin:16px 0 4px}
+details.rules p{margin:4px 0;font-size:16px}
+details.rules .ex{display:block;margin-top:2px;padding:6px 10px;border-radius:8px;background:var(--mark);font-family:'Newsreader',Georgia,serif;font-size:17.5px}
+details.rules p i{color:var(--soft)}
+.cardwrap{position:relative;margin-top:34px}
+.cardlabel{position:absolute;right:18px;top:-14px;background:var(--cardlabel);color:var(--cardlabelink);font:700 12.5px 'JetBrains Mono',monospace;letter-spacing:.06em;padding:5px 12px;border-radius:5px;z-index:2}
+article.paper{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:34px 38px;box-shadow:8px 8px 0 var(--line)}
+body.t-ember article.paper{box-shadow:none;border:1px solid var(--faint)}
+article.paper p{margin:0 0 20px;font:400 21px/1.75 'Newsreader',Georgia,serif}
+article.paper p:first-child::first-letter{font:800 4.3em/.82 'Space Grotesk',sans-serif;float:left;padding:8px 12px 0 0;color:var(--accent)}
+body.t-paper article.paper p:first-child::first-letter{font-family:'Newsreader',serif}
+mark.g{background:var(--mark);color:inherit;border-bottom:2px solid var(--accent);padding:0 2px;border-radius:3px}
+.w{cursor:pointer;border-radius:4px;transition:background .12s}
+.w:hover{background:var(--mark)}
+.w.on{background:var(--accent);color:var(--accent-ink)}
+.w.saved{text-decoration:underline wavy var(--accent);text-underline-offset:4px}
+.sheet{position:fixed;left:50%;bottom:16px;transform:translate(-50%,170%);transition:transform .22s;width:min(560px,calc(100% - 24px));background:var(--sheet);color:var(--sheetink);border-radius:16px;padding:16px 18px;z-index:60;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.sheet.show{transform:translate(-50%,0)}
+.sheet .en{font:800 28px/1.1 'Space Grotesk',sans-serif}
+.sheet .ru{font:400 19px 'Inter',sans-serif;color:var(--hl);margin:4px 0 12px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button{font:600 15px 'Inter',sans-serif;border:0;background:var(--btn);color:var(--btnink);border-radius:10px;padding:9px 16px;cursor:pointer}
+button.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+.sheet button.ghost{color:var(--sheetink)}
+section.box{margin-top:44px}
+section.box h2{font:800 30px 'Space Grotesk',sans-serif;margin:0 0 14px;letter-spacing:-.01em}
+body.t-paper section.box h2{font-family:'Newsreader',serif}
+ol.q{margin:0;padding:0;list-style:none;counter-reset:q;display:grid;gap:12px}
+ol.q li{counter-increment:q;background:var(--paper);border:1px solid var(--faint);border-radius:14px;padding:16px 18px 16px 62px;position:relative;font-size:17px}
+ol.q li::before{content:counter(q);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:9px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font:800 16px 'Space Grotesk',sans-serif}
+.rec{margin-top:10px}.rec audio{width:100%;margin-top:10px}
+.recbtn.live{background:#d62d20;color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+.saved-list{background:var(--paper);border:1px dashed var(--soft);border-radius:14px;padding:14px 18px}
+.saved-list ul{margin:0 0 12px;padding-left:20px}
+.saved-list .empty{color:var(--soft);margin:0 0 10px}
+footer{margin-top:44px;color:var(--soft);font-size:14px}
+a{color:var(--accent)}
+.back{display:inline-block;margin:0 0 10px;font:13px 'JetBrains Mono',monospace;color:var(--soft);text-decoration:none}
+.card{display:block;position:relative;background:var(--paper);color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:16px;padding:20px 22px;margin:18px 0;box-shadow:6px 6px 0 var(--line);transition:transform .15s}
+.card:hover{transform:translate(-2px,-2px)}
+.card h2{font:800 28px 'Space Grotesk',sans-serif;margin:0 0 4px}
+.card p{margin:0 0 8px;color:var(--soft);font:400 18px 'Newsreader',serif}.card small{font:12.5px 'JetBrains Mono',monospace;color:var(--soft)}
+.card .lv{position:absolute;right:16px;top:16px;background:var(--accent);color:var(--accent-ink);border-radius:6px;padding:2px 10px;font:700 12.5px 'JetBrains Mono',monospace}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.heroart{order:-1}.heroart svg{max-width:260px}article.paper{padding:24px 20px;box-shadow:5px 5px 0 var(--line)}article.paper p{font-size:19.5px}.wrap{padding-top:18px}}
+body.t-cipher{--bg:#091014;--paper:#101b21;--ink:#e8f0ec;--soft:#92a8a0;--line:#1f3a36;--faint:rgba(232,240,236,.12);--accent:#46e3a0;--accent-ink:#04120c;--mark:rgba(70,227,160,.18);--hl:#f2d15b;--banner:#12262a;--bannerink:#cfe7dd;--btn:#46e3a0;--btnink:#04120c;--sheet:#14282b;--sheetink:#e8f0ec;--cardlabel:#46e3a0;--cardlabelink:#04120c}
+body.t-cipher{background:radial-gradient(ellipse at 75% -10%,#12332d 0,var(--bg) 55%) fixed}
+body.t-cipher .pill{background:transparent;border:1px solid var(--accent);color:var(--accent)}
+body.t-cipher h1{font:800 clamp(38px,7vw,78px)/1 'JetBrains Mono','Space Grotesk',monospace;letter-spacing:-.04em}
+body.t-cipher article.paper{box-shadow:none;border:1px solid var(--faint)}
+body.t-cipher article.paper p:first-child::first-letter{font-family:'JetBrains Mono',monospace}
+body.t-cipher section.box h2{font-family:'JetBrains Mono',monospace}
+
+.tr{max-width:760px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.chip{background:var(--banner);color:var(--bannerink);border-radius:999px;padding:3px 12px;font:600 13.5px 'Inter',sans-serif}
+.chip.s{background:var(--ink);color:var(--bg)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;margin-top:18px;border-bottom:1px solid var(--faint);display:flex;align-items:center;gap:12px;font:700 13px 'JetBrains Mono',monospace}
+.bar .track{flex:1;height:8px;border-radius:99px;background:var(--faint);overflow:hidden}
+.bar .fill{height:100%;width:0;background:var(--accent);transition:width .3s}
+details.full{margin:16px 0;background:var(--paper);border:1px solid var(--faint);border-radius:12px;padding:12px 16px}
+details.full summary{cursor:pointer;font-weight:700}
+details.full p{font:400 19px/1.65 'Newsreader',Georgia,serif;margin:10px 0 0}
+.sent{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0;box-shadow:4px 4px 0 var(--line)}
+.sent.ok{border-color:#3f8f5b;box-shadow:4px 4px 0 #3f8f5b}
+.sent .no{font:700 12px 'JetBrains Mono',monospace;color:var(--soft)}
+.sent .ru{font:400 22px/1.45 'Newsreader',Georgia,serif;margin:4px 0 8px}
+.sent .use{font:600 13.5px 'Inter',sans-serif;color:var(--accent)}
+.sent textarea{width:100%;min-height:62px;margin:10px 0 8px;font:400 18px/1.45 'Newsreader',Georgia,serif;padding:10px 12px;border:2px solid var(--faint);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
+.sent textarea:focus{outline:none;border-color:var(--accent)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button{font:700 14px 'Inter',sans-serif;border:2px solid var(--line);background:var(--btn);color:var(--btnink);border-radius:9px;padding:7px 14px;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+.fb{margin-top:12px;font-size:15.5px}
+.fb .head{font-weight:700;margin-bottom:6px}
+.fb .good{color:#2f7a4a}.fb .meh{color:#a8700a}.fb .bad{color:#b3261e}
+.diff{font:400 19px/1.7 'Newsreader',Georgia,serif;background:var(--bg);border-radius:10px;padding:8px 12px}
+.diff s{color:#b3261e;background:rgba(179,38,30,.12);text-decoration:line-through;padding:0 2px;border-radius:3px}
+.diff i{font-style:normal;color:#2f7a4a;background:rgba(63,143,91,.16);padding:0 3px;border-radius:3px;font-weight:700}
+.checks{list-style:none;padding:0;margin:8px 0}
+.checks li{margin:2px 0}
+.tip{color:var(--soft);font-size:14.5px;margin-top:6px}
+.ans{margin-top:8px;font:400 19px/1.55 'Newsreader',Georgia,serif;background:var(--banner);color:var(--bannerink);border-radius:10px;padding:8px 12px}
+.ans small{display:block;font:13px 'Inter',sans-serif;opacity:.8;margin-top:4px}
+</style></head><body class="t-paper">
+<div class="wrap tr">
+<a class="back" href="../../index.html">← all articles</a><br>
+<span class="pill">Translate · RU → EN</span>
+<h1 style="font-size:clamp(36px,8vw,62px)">Anna&#x27;s First Conference</h1>
+<p class="lede">A story about a first big talk abroad. Translate it sentence by sentence and use your new words and constructions.</p>
+<div class="meta">Translate · <b>B2–C1</b> · 21 sentences</div>
+<div class="chips" id="chips"></div>
+<details class="full"><summary>Read the whole story in Russian</summary><p>Анна никогда раньше не выступала на международной конференции. Накануне вечером она была просто комком нервов. Едва она села в самолёт, как началась турбулентность. Анна не могла исключить, что что-то пойдёт не так. Больше всего её волновало не выступление, а вопросы после него. Ей нельзя было ошибаться: на кону стояла её репутация. Только когда самолёт приземлился, она поняла, как сильно устала. Коллега сказала Анне, что на сцене она производит впечатление уверенного человека. Именно коллега посоветовала ей заранее поговорить с организаторами. Коллега предложила, чтобы Анна репетировала речь вслух. Очень важно, чтобы доклад был коротким. Анна всегда старалась поговорить с каждым участником конференции. Она боялась упустить из виду важную деталь. Она решила, что сможет точно определить главную проблему аудитории. Журналисты охотились за интервью с ней. Она и не подозревала, что этот день изменит её жизнь. Не только речь прошла отлично, но и вопросы оказались лёгкими. Ни при каких обстоятельствах она не согласилась бы снова выступать без подготовки. Иногда она мечтает, чтобы каждый день был таким же. Теперь Анна наконец освоилась с публичными выступлениями. Теперь она редко нервничает перед выступлениями.</p></details>
+<div class="bar"><span id="cnt">0 / 21</span><div class="track"><div class="fill" id="fill"></div></div><button class="ghost" id="reset">Reset</button></div>
+<div id="list"></div>
+</div>
+<script>
+const T = {"slug": "anna-first-conference", "words": ["scarcely", "nervous wreck", "rule out", "get the hang of", "crucial", "overlook", "reckon", "be after", "at stake", "pinpoint", "come across as", "make a point of"], "structs": ["inversion", "cleft sentences", "subjunctive"], "items": [{"ru": "Анна никогда раньше не выступала на международной конференции.", "use": "Inversion: Never (before) + had + Anna…", "pats": ["never {before |}had anna {spoken|given a talk|given a presentation|presented|given a speech|given a paper} at an international conference {before|}"], "alt": ["anna had never {spoken|given a talk|given a presentation|presented|given a speech} at an international conference {before|}"], "must": [["Never (before) + had + Anna", "^never( before)? had anna\\b"]], "model": "Never before had Anna spoken at an international conference.", "tip": "Never + helper verb + subject + past participle: Never had Anna spoken…"}, {"ru": "Накануне вечером она была просто комком нервов.", "use": "Word: nervous wreck", "pats": ["{the night before|the evening before|the previous night|the previous evening|on the eve of the conference|the night before the conference|the evening before the conference} {she|anna} was {just |simply |}a {complete |total |real |absolute |}nervous wreck", "{she|anna} was {just |simply |}a {complete |total |real |absolute |}nervous wreck {the night before|the evening before|the night before the conference|the previous night|the previous evening}"], "must": [["nervous wreck", "nervous wreck"]], "model": "The night before, she was a complete nervous wreck.", "tip": "a nervous wreck = a person who is extremely nervous."}, {"ru": "Едва она села в самолёт, как началась турбулентность.", "use": "Inversion: Hardly / Scarcely had… when (or No sooner… than)", "pats": ["{hardly|scarcely} had she {sat down|sat down on the plane|taken her seat|boarded the plane|got on the plane|boarded|got on board|settled into her seat|fastened her seatbelt} when {the plane hit turbulence|turbulence began|there was turbulence|the turbulence began|the turbulence started|turbulence started|the plane began to shake|the plane started to shake|the plane hit some turbulence|the plane hit heavy turbulence}", "no sooner had she {sat down|sat down on the plane|taken her seat|boarded the plane|got on the plane|boarded|got on board|settled into her seat|fastened her seatbelt} than {the plane hit turbulence|turbulence began|there was turbulence|the turbulence began|the turbulence started|turbulence started|the plane began to shake|the plane started to shake|the plane hit some turbulence|the plane hit heavy turbulence}"], "alt": ["{as soon as|the moment|just after|right after} she {sat down|boarded the plane|got on the plane|boarded|got on board} {the plane hit turbulence|turbulence began|there was turbulence|the turbulence began|the turbulence started|turbulence started|the plane began to shake|the plane started to shake|the plane hit some turbulence|the plane hit heavy turbulence}"], "must": [["Hardly / Scarcely / No sooner + had she", "^(hardly|scarcely|no sooner) had she\\b"], ["the right pair: when / than", "^((hardly|scarcely) had she .* when |no sooner had she .* than )"]], "model": "Hardly had she sat down when the plane hit turbulence.", "tip": "Hardly / Scarcely… WHEN, No sooner… THAN. After them: had + subject + past participle."}, {"ru": "Анна не могла исключить, что что-то пойдёт не так.", "use": "Phrasal verb: rule out", "pats": ["{anna|she} {could not|was not able to|was unable to} rule out {the possibility that something would go wrong|the possibility that something might go wrong|the possibility that something could go wrong|that something would go wrong|that something might go wrong|that something could go wrong|the possibility of something going wrong|something going wrong|the possibility of something going badly}"], "must": [["rule out", "rule out"]], "model": "Anna couldn't rule out the possibility that something would go wrong.", "tip": "rule out + a possibility: could not rule out the possibility of…"}, {"ru": "Больше всего её волновало не выступление, а вопросы после него.", "use": "Cleft: What worried her most was… / It was… that…", "pats": ["what {worried|concerned|bothered|troubled|stressed} her {most|the most} was not the {presentation|talk|speech} but the questions {afterwards|after it|after the talk|after the presentation|after the speech|that followed|that came after it|that came afterwards|that followed it|at the end}", "it was not the {presentation|talk|speech} that {worried|concerned|bothered|troubled|stressed} her {most|the most} but the questions {afterwards|after it|after the talk|after the presentation|after the speech|that followed|that came after it|that came afterwards|that followed it|at the end}", "it was the questions {after the talk|after the presentation|that followed} that {worried|concerned|bothered|troubled|stressed} her {most|the most} not the {presentation|talk|speech}"], "alt": ["the questions {afterwards|after it|after the talk|after the presentation|after the speech|that followed|that came after it|that came afterwards|that followed it|at the end} worried her more than the {presentation|talk|speech}"], "must": [["a cleft: What… was / It was… that", "^(what .* was |it was .* that )"]], "model": "What worried her most was not the presentation but the questions afterwards.", "tip": "What + clause + was + focus. Or: It was not X that worried her, but Y."}, {"ru": "Ей нельзя было ошибаться: на кону стояла её репутация.", "use": "Phrase: at stake", "pats": ["{she|anna} could not afford {to make a mistake|to make mistakes|to make any mistakes|a mistake|to be wrong|to get it wrong|any mistakes} {because|as|since|and|for|} her reputation was at stake", "her reputation was at stake {so|and|therefore|which meant that} {she|anna} could not {afford to make mistakes|make any mistakes|afford to make a mistake|make a mistake}"], "must": [["at stake", "at stake"]], "model": "She couldn't afford to make mistakes: her reputation was at stake.", "tip": "be at stake = to be in danger of being lost: Her reputation was at stake."}, {"ru": "Только когда самолёт приземлился, она поняла, как сильно устала.", "use": "Inversion: Only when… did she realise", "pats": ["only {when|after|once} the plane {landed|had landed|touched down} did {she|anna} {realise|understand|notice|see|find out} how {tired|exhausted|sleepy|worn out} {she|anna} {was|had been|really was|felt|had become}"], "alt": ["{when|after|once} the plane {landed|had landed|touched down} {she|anna} {realised|understood|noticed} how {tired|exhausted} {she|anna} {was|had been}"], "must": [["Only when/after… did she…", "^only (when|after|once) .* did (she|anna) "]], "model": "Only when the plane landed did she realise how tired she was.", "tip": "Only when + clause, then inversion: did + she + base verb."}, {"ru": "Коллега сказала Анне, что на сцене она производит впечатление уверенного человека.", "use": "Phrasal verb: come across as", "pats": ["her colleague {said|told anna|said to anna} {that |}{on stage |when she speaks |when she spoke |when she is on stage |when she was on stage |}{anna|she} {comes|came} across as {a confident person|confident|very confident|a confident speaker|a very confident person|a very confident speaker|a self confident person} {on stage|when she speaks|when she spoke|}"], "must": [["come across as", "(comes|came) across as"]], "model": "Her colleague told Anna that on stage she came across as a confident person.", "tip": "come across as + adjective/noun = to seem, to give an impression."}, {"ru": "Именно коллега посоветовала ей заранее поговорить с организаторами.", "use": "Cleft: It was… who / that…", "pats": ["it was her colleague {who|that} {advised|told|recommended|encouraged|urged} her to {talk|speak} {to|with} the organisers {in advance|beforehand|ahead of time|first|early|before the conference}", "it was her colleague {who|that} suggested that she {talk|speak|should talk|should speak} {to|with} the organisers {in advance|beforehand|ahead of time|first|early|before the conference}"], "must": [["It was… who/that", "^it was her colleague (who|that) "]], "model": "It was her colleague who advised her to talk to the organisers in advance.", "tip": "It was + the person + who/that + verb: it puts the focus on WHO did it."}, {"ru": "Коллега предложила, чтобы Анна репетировала речь вслух.", "use": "Subjunctive: suggested that Anna + BASE form", "pats": ["{her|the} colleague suggested that anna {rehearse|practise|run through|should rehearse|should practise|should run through} {her speech|her talk|her presentation|the speech|the talk|the presentation|it} {out loud|aloud}"], "must": [["suggested that + base form (no -s, no -ed)", "suggested that anna (should )?(rehearse|practise|run through)\\b"]], "model": "Her colleague suggested that Anna rehearse her speech out loud.", "tip": "suggest / recommend / insist that + subject + BASE form: that she rehearse (not rehearses, not rehearsed)."}, {"ru": "Очень важно, чтобы доклад был коротким.", "use": "Subjunctive: It is crucial that… be…", "pats": ["it is {crucial|vital|essential|important|necessary|imperative} that the {presentation|talk|speech|report|paper} {be|should be} {short|brief|concise|kept short|kept brief|kept concise|short and clear}"], "alt": ["it is {crucial|vital|essential|important|necessary} for the {presentation|talk|speech|report|paper} to be {short|brief|concise}"], "must": [["It is crucial/vital… that + be", "^it is \\w+ that .* (be|should be) "]], "model": "It is crucial that the presentation be short.", "tip": "It is crucial / vital / essential that + subject + BASE form (be, not is)."}, {"ru": "Анна всегда старалась поговорить с каждым участником конференции.", "use": "Phrase: make a point of + -ing", "pats": ["{anna|she} always made a point of {talking|speaking} {to|with} {every participant|each participant|every attendee|each attendee|everyone|every person|everybody|every single participant|every delegate} {at the conference|of the conference|at the event|in the conference|}"], "must": [["made a point of + -ing", "made a point of (talking|speaking)"]], "model": "Anna always made a point of talking to every participant at the conference.", "tip": "make a point of doing something = to always do it on purpose, because it is important."}, {"ru": "Она боялась упустить из виду важную деталь.", "use": "Word: overlook", "pats": ["{she|anna} {was afraid of|was scared of|was worried about|was nervous about|feared} overlooking {an important|a key|a crucial|a vital|a significant|an essential} {detail|point}", "{she|anna} {was afraid that she would|was afraid she would|was afraid that she might|was afraid she might|was afraid she could|was afraid that she could|was worried that she would|was worried that she might|was worried she might|feared that she would|feared she might} overlook {an important|a key|a crucial|a vital|a significant|an essential} {detail|point}"], "must": [["overlook", "overlook"]], "model": "She was afraid of overlooking an important detail.", "tip": "overlook = to fail to notice something. After afraid of → -ing."}, {"ru": "Она решила, что сможет точно определить главную проблему аудитории.", "use": "Words: reckon + pinpoint", "pats": ["{she|anna} reckoned {that |}she {could|would be able to|can|would} pinpoint {the audience's main problem|the main problem of the audience|the main problem for the audience|the audience's biggest problem|the audience's key problem|the biggest problem of the audience|what the audience's main problem was|exactly what the audience's main problem was|the exact problem of the audience}"], "must": [["reckon", "reckon"], ["pinpoint", "pinpoint"]], "model": "She reckoned that she could pinpoint the audience's main problem.", "tip": "reckon = to think / believe. pinpoint = to find exactly."}, {"ru": "Журналисты охотились за интервью с ней.", "use": "Phrase: be after", "pats": ["{journalists|reporters|the journalists|the reporters|journalists and reporters} were after {an interview with her|an interview with anna|an interview from her|her for an interview|anna for an interview|her interview}"], "must": [["be after", "were after"]], "model": "Journalists were after an interview with her.", "tip": "be after something / someone = to be trying to get them."}, {"ru": "Она и не подозревала, что этот день изменит её жизнь.", "use": "Inversion: Little did she know…", "pats": ["little did {she|anna} {know|realise|suspect|imagine|think|expect|guess} {that |}{this|that} day {would change|was going to change|would transform|was going to transform|would completely change} her {life|whole life|future|life forever}"], "must": [["Little did she + base verb", "^little did (she|anna) \\w+ "]], "model": "Little did she know that this day would change her life.", "tip": "Little did + subject + base verb = I had no idea."}, {"ru": "Не только речь прошла отлично, но и вопросы оказались лёгкими.", "use": "Inversion: Not only did… but…", "pats": ["not only did the {speech|talk|presentation|report} go {perfectly|very well|really well|brilliantly|great|extremely well|smoothly} {but the questions also|but also the questions|but the questions} {turned out to be|were|proved to be|turned out} {easy|simple|surprisingly easy}"], "must": [["Not only did + base verb", "^not only did (the )?\\w+ go "], ["… but", " but "]], "model": "Not only did the speech go perfectly, but the questions also turned out to be easy.", "tip": "Not only + did + subject + BASE verb (go, not went), …but also…"}, {"ru": "Ни при каких обстоятельствах она не согласилась бы снова выступать без подготовки.", "use": "Inversion: Under no circumstances would she…", "pats": ["under no circumstances would {she|anna} {agree to|consent to|be willing to} {speak|give a talk|present|perform|give a presentation|give a speech|do it} again without {preparation|preparing|any preparation|preparing first|preparing properly|proper preparation|preparing in advance}", "under no circumstances would {she|anna} {agree to|consent to|be willing to} {speak|give a talk|present|perform|give a presentation|give a speech|do it} without {preparation|preparing|any preparation|preparing first|preparing properly|proper preparation|preparing in advance} again"], "must": [["Under no circumstances would she", "^under no circumstances (would|will|could|should) (she|anna) "]], "model": "Under no circumstances would she agree to speak again without preparation.", "tip": "Under no circumstances + would + subject + base verb."}, {"ru": "Иногда она мечтает, чтобы каждый день был таким же.", "use": "Subjunctive: wish + were", "pats": ["{sometimes|occasionally|at times|from time to time|now and then} {she|anna} wishes {that |}every day {were|was} {like that|like this|like this one|the same|just like that|like that one|just like this one}", "{she|anna} {sometimes|occasionally} wishes {that |}every day {were|was} {like that|like this|like this one|the same|just like that|like that one|just like this one}"], "must": [["wish + (that) every day were", "wishes (that )?every day (were|was)"]], "warn": [[" every day was ", "Correct, but in formal English we say “were” after wish: every day were…"]], "model": "Sometimes she wishes every day were like that.", "tip": "wish + subject + were (unreal present): I wish it were Friday."}, {"ru": "Теперь Анна наконец освоилась с публичными выступлениями.", "use": "Phrase: get the hang of", "pats": ["{now |}{anna|she} has {finally |at last |eventually |}got the hang of {public speaking|speaking in public|giving presentations|giving talks|speaking to an audience|presenting|giving speeches|public presentations}", "{now |}{anna|she} {finally |at last |eventually }got the hang of {public speaking|speaking in public|giving presentations|giving talks|speaking to an audience|presenting|giving speeches|public presentations}", "{anna|she} has got the hang of {public speaking|speaking in public|giving presentations|giving talks|speaking to an audience|presenting|giving speeches|public presentations} {at last|finally|eventually}"], "must": [["get the hang of", "got the hang of"]], "model": "Now Anna has finally got the hang of public speaking.", "tip": "get the hang of something = to learn how to do it."}, {"ru": "Теперь она редко нервничает перед выступлениями.", "use": "Inversion: Seldom / Rarely does she…", "pats": ["{now |nowadays |these days |}{seldom|rarely} does {she|anna} {get|feel|become} nervous before {a talk|a presentation|a speech|speaking|presenting|public speaking|giving a talk|giving a presentation|performing|talks|presentations|speeches}", "{seldom|rarely} does {she|anna} {get|feel|become} nervous before {a talk|a presentation|a speech|speaking|presenting|public speaking|giving a talk|giving a presentation|performing|talks|presentations|speeches} {now|nowadays|these days}"], "alt": ["{now |nowadays |these days |}{she|anna} {seldom|rarely} {gets|feels|becomes} nervous before {a talk|a presentation|a speech|speaking|presenting|public speaking|giving a talk|giving a presentation|performing|talks|presentations|speeches}", "{she|anna} {seldom|rarely} {gets|feels|becomes} nervous before {a talk|a presentation|a speech|speaking|presenting|public speaking|giving a talk|giving a presentation|performing|talks|presentations|speeches} {now|nowadays|these days}"], "must": [["Seldom / Rarely + does + she", "(seldom|rarely) does (she|anna) "]], "model": "Rarely does she get nervous before a talk these days.", "tip": "Seldom / Rarely + does + subject + base verb."}]};
+(function () {
+  const KEY = 'tr-' + T.slug;
+  const $ = (s, r) => (r || document).querySelector(s);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let S = {}; try { S = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+  function norm(s) {
+    s = String(s).toLowerCase().replace(/[’‘`]/g, "'")
+      .replace(/\bcan't\b/g, 'can not').replace(/\bcannot\b/g, 'can not').replace(/\bwon't\b/g, 'will not')
+      .replace(/n't\b/g, ' not').replace(/'ll\b/g, ' will').replace(/'ve\b/g, ' have').replace(/'re\b/g, ' are').replace(/'m\b/g, ' am')
+      .replace(/\b(it|that|there|what|she|he)'s\b/g, '$1 is')
+      .replace(/[-–—]/g, ' ').replace(/[^a-z0-9' ]+/g, ' ')
+      .replace(/\brealiz/g, 'realis').replace(/\borganiz/g, 'organis').replace(/\bpractice\b/g, 'practise').replace(/\bgotten\b/g, 'got').replace(/\bpractic(e)d\b/g, 'practised');
+    return s.replace(/\s+/g, ' ').trim();
+  }
+  // expand "{a|b|} ..." patterns into normalised strings
+  function expand(p, cap) {
+    const parts = p.split(/(\{[^}]*\})/).filter(x => x !== '');
+    let outs = [''];
+    for (const part of parts) {
+      const opts = part[0] === '{' ? part.slice(1, -1).split('|') : [part];
+      const next = [];
+      for (const o of outs) for (const x of opts) { next.push(o + x); if (next.length > cap) break; }
+      outs = next; if (outs.length > cap) outs.length = cap;
+    }
+    return outs.map(norm);
+  }
+  const cache = {};
+  function variants(i) {
+    if (cache[i]) return cache[i];
+    const it = T.items[i], tgt = new Set(), alt = new Set();
+    it.pats.forEach(p => expand(p, 20000).forEach(x => tgt.add(x)));
+    (it.alt || []).forEach(p => expand(p, 20000).forEach(x => alt.add(x)));
+    return cache[i] = { tgt, alt };
+  }
+  function lcs(a, b) {
+    const n = a.length, m = b.length, d = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) d[i][j] = a[i] === b[j] ? d[i + 1][j + 1] + 1 : Math.max(d[i + 1][j], d[i][j + 1]);
+    return d;
+  }
+  function closest(u, set) {
+    const ua = u.split(' '); let best = null, bs = -1;
+    for (const v of set) { const va = v.split(' '); const l = lcs(ua, va)[0][0]; const sc = l * 2 - Math.abs(va.length - ua.length) * 0.1 - (ua.length - l) * 0.05; if (sc > bs) { bs = sc; best = v; } }
+    return best;
+  }
+  function diff(u, v) {
+    const a = u.split(' '), b = v.split(' '), d = lcs(a, b); let i = 0, j = 0; const out = [];
+    while (i < a.length || j < b.length) {
+      if (i < a.length && j < b.length && a[i] === b[j]) { out.push(esc(a[i])); i++; j++; }
+      else if (j < b.length && (i >= a.length || d[i][j + 1] >= d[i + 1][j])) { out.push('<i>' + esc(b[j]) + '</i>'); j++; }
+      else { out.push('<s>' + esc(a[i]) + '</s>'); i++; }
+    }
+    return out.join(' ');
+  }
+
+  const list = $('#list');
+  T.words.forEach(w => $('#chips').insertAdjacentHTML('beforeend', '<span class="chip">' + esc(w) + '</span>'));
+  T.structs.forEach(w => $('#chips').insertAdjacentHTML('beforeend', '<span class="chip s">' + esc(w) + '</span>'));
+
+  function progress() {
+    const n = T.items.filter((_, i) => S['ok' + i]).length;
+    $('#cnt').textContent = n + ' / ' + T.items.length; $('#fill').style.width = (n / T.items.length * 100) + '%';
+  }
+  T.items.forEach((it, i) => {
+    const el = document.createElement('div'); el.className = 'sent';
+    el.innerHTML = '<div class="no">SENTENCE ' + (i + 1) + '</div><div class="ru">' + esc(it.ru) + '</div><div class="use">Use: ' + esc(it.use) + '</div>' +
+      '<textarea placeholder="Write the English translation…" spellcheck="false"></textarea><div class="row"><button class="chk">Check</button><button class="ghost shw">Show answer</button></div><div class="fb"></div>';
+    const ta = $('textarea', el), fb = $('.fb', el);
+    ta.value = S['a' + i] || ''; if (S['ok' + i]) el.classList.add('ok');
+    function check() {
+      const raw = ta.value.trim(); if (!raw) { fb.innerHTML = '<div class="meh">Write your translation first.</div>'; return; }
+      S['a' + i] = raw; const u = norm(raw), V = variants(i);
+      const checks = (it.must || []).map(([label, re]) => [label, new RegExp(re).test(u)]);
+      const warns = (it.warn || []).filter(([re]) => new RegExp(re).test(' ' + u + ' ')).map(x => x[1]);
+      const warnHtml = warns.map(w => '<div class="tip">ℹ️ ' + esc(w) + '</div>').join('');
+      if (V.tgt.has(u)) { S['ok' + i] = 1; el.classList.add('ok'); fb.innerHTML = '<div class="head good">✅ Correct! Target structure used.</div>' + warnHtml; }
+      else if (V.alt.has(u)) { fb.innerHTML = '<div class="head meh">⚠️ Your translation is correct, but it does not use the target structure.</div><div class="tip">Try again with: <b>' + esc(it.use) + '</b></div>' + (it.tip ? '<div class="tip">' + esc(it.tip) + '</div>' : ''); }
+      else {
+        const base = closest(u, V.tgt.size ? V.tgt : V.alt);
+        fb.innerHTML = '<div class="head bad">❌ Not yet. Here is what differs from the closest accepted version:</div><div class="diff">' + diff(u, base) + '</div>' +
+          '<div class="tip"><s style="color:#b3261e">red</s> = extra or wrong · <i style="color:#2f7a4a;font-style:normal;font-weight:700">green</i> = missing</div>' +
+          '<ul class="checks">' + checks.map(([l, ok]) => '<li>' + (ok ? '✅' : '❌') + ' ' + esc(l) + '</li>').join('') + '</ul>' + (it.tip ? '<div class="tip">' + esc(it.tip) + '</div>' : '');
+      }
+      save(); progress();
+    }
+    $('.chk', el).onclick = check;
+    ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); check(); } });
+    ta.addEventListener('input', () => { S['a' + i] = ta.value; save(); });
+    $('.shw', el).onclick = () => { const V = variants(i); fb.innerHTML = '<div class="ans">' + esc(it.model) + '<small>' + (V.tgt.size - 1) + ' more versions are accepted (other synonyms and word orders).</small></div>'; };
+    list.append(el);
+  });
+  $('#reset').onclick = () => { if (confirm('Clear all your answers?')) { S = {}; save(); location.reload(); } };
+  progress();
+})();
+</script></body></html>
