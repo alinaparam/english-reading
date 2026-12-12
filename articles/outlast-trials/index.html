@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Outlast Trials · Reading Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,700;0,6..72,800;1,6..72,700&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+<style>:root{--bg:#f3efe6;--paper:#fffdf8;--ink:#1c1b1a;--soft:#5d5a55;--line:#1c1b1a;--faint:rgba(28,27,26,.14);--accent:#d9432b;--accent-ink:#fff;--mark:rgba(217,67,43,.15);--hl:#f6c21d;--banner:#fbecc0;--bannerink:#4a3a00;--btn:#1c1b1a;--btnink:#fff;--sheet:#1c1b1a;--sheetink:#fff;--cardlabel:#1c1b1a;--cardlabelink:#fff}
+body.t-ember{--bg:#0d0b16;--paper:#171426;--ink:#f1ecf7;--soft:#a79fbd;--line:#2d2842;--faint:rgba(255,255,255,.1);--accent:#ff6b57;--accent-ink:#1a0d0b;--mark:rgba(255,107,87,.22);--hl:#ffc24d;--banner:#1d1a33;--bannerink:#d7d0ee;--btn:#ff6b57;--btnink:#1a0d0b;--sheet:#241f3b;--sheetink:#f1ecf7;--cardlabel:#ff6b57;--cardlabelink:#1a0d0b}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.5}
+body.t-ember{background:radial-gradient(ellipse at 70% -10%,#2a1e45 0,var(--bg) 55%) fixed}
+.wrap{max-width:1040px;margin:0 auto;padding:30px 20px 140px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);font:700 13px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;padding:8px 14px;border-radius:8px}
+body.t-ember .pill{background:transparent;border:1px solid var(--accent);color:var(--hl)}
+.pill::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:center;margin-top:14px}
+h1{font:800 clamp(40px,7.6vw,84px)/.98 'Space Grotesk','Inter',sans-serif;letter-spacing:-.02em;margin:14px 0 18px}
+h1 em{font-style:normal;color:var(--accent)}
+body.t-paper h1{font:700 clamp(40px,7vw,78px)/1 'Newsreader',Georgia,serif;letter-spacing:-.025em}
+body.t-paper h1 em{font-style:italic}
+.lede{font:400 21px/1.6 'Newsreader',Georgia,serif;color:var(--soft);max-width:520px;margin:0 0 16px}
+.meta{font:400 13.5px 'JetBrains Mono',monospace;color:var(--soft)}
+.meta b{color:var(--accent);font-weight:700}
+.heroart{display:flex;justify-content:center}
+.heroart svg{width:100%;max-width:400px;height:auto;filter:drop-shadow(0 20px 28px rgba(0,0,0,.18))}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:30px 0 18px;border-top:2px solid var(--line);border-bottom:1px solid var(--faint)}
+.tl div{padding:12px 14px 14px;border-left:1px dashed var(--faint);font-size:14px;color:var(--soft)}
+.tl div:first-child{border-left:0;padding-left:2px}
+.tl b{display:block;font:800 19px 'Space Grotesk',sans-serif;color:var(--accent)}
+.banner{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--banner);color:var(--bannerink);border-radius:12px;padding:14px 18px;margin:18px 0;border-left:5px solid var(--hl);font-size:15.5px}
+body.t-paper .banner{border-left-color:var(--accent)}
+details.rules{background:var(--paper);border:1px solid var(--faint);border-radius:16px;padding:6px 22px 14px;margin:18px 0}
+details.rules summary{cursor:pointer;font:700 17px 'Space Grotesk',sans-serif;padding:12px 0;list-style:none;display:flex;align-items:center;gap:10px}
+details.rules summary::before{content:"+";display:grid;place-items:center;width:24px;height:24px;border-radius:6px;background:var(--accent);color:var(--accent-ink);font-weight:800}
+details.rules[open] summary::before{content:"−"}
+details.rules h3{font:700 15px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin:16px 0 4px}
+details.rules p{margin:4px 0;font-size:16px}
+details.rules .ex{display:block;margin-top:2px;padding:6px 10px;border-radius:8px;background:var(--mark);font-family:'Newsreader',Georgia,serif;font-size:17.5px}
+details.rules p i{color:var(--soft)}
+.cardwrap{position:relative;margin-top:34px}
+.cardlabel{position:absolute;right:18px;top:-14px;background:var(--cardlabel);color:var(--cardlabelink);font:700 12.5px 'JetBrains Mono',monospace;letter-spacing:.06em;padding:5px 12px;border-radius:5px;z-index:2}
+article.paper{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:34px 38px;box-shadow:8px 8px 0 var(--line)}
+body.t-ember article.paper{box-shadow:none;border:1px solid var(--faint)}
+article.paper p{margin:0 0 20px;font:400 21px/1.75 'Newsreader',Georgia,serif}
+article.paper p:first-child::first-letter{font:800 4.3em/.82 'Space Grotesk',sans-serif;float:left;padding:8px 12px 0 0;color:var(--accent)}
+body.t-paper article.paper p:first-child::first-letter{font-family:'Newsreader',serif}
+mark.g{background:var(--mark);color:inherit;border-bottom:2px solid var(--accent);padding:0 2px;border-radius:3px}
+.w{cursor:pointer;border-radius:4px;transition:background .12s}
+.w:hover{background:var(--mark)}
+.w.on{background:var(--accent);color:var(--accent-ink)}
+.w.saved{text-decoration:underline wavy var(--accent);text-underline-offset:4px}
+.sheet{position:fixed;left:50%;bottom:16px;transform:translate(-50%,170%);transition:transform .22s;width:min(560px,calc(100% - 24px));background:var(--sheet);color:var(--sheetink);border-radius:16px;padding:16px 18px;z-index:60;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.sheet.show{transform:translate(-50%,0)}
+.sheet .en{font:800 28px/1.1 'Space Grotesk',sans-serif}
+.sheet .ru{font:400 19px 'Inter',sans-serif;color:var(--hl);margin:4px 0 12px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button{font:600 15px 'Inter',sans-serif;border:0;background:var(--btn);color:var(--btnink);border-radius:10px;padding:9px 16px;cursor:pointer}
+button.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+.sheet button.ghost{color:var(--sheetink)}
+section.box{margin-top:44px}
+section.box h2{font:800 30px 'Space Grotesk',sans-serif;margin:0 0 14px;letter-spacing:-.01em}
+body.t-paper section.box h2{font-family:'Newsreader',serif}
+ol.q{margin:0;padding:0;list-style:none;counter-reset:q;display:grid;gap:12px}
+ol.q li{counter-increment:q;background:var(--paper);border:1px solid var(--faint);border-radius:14px;padding:16px 18px 16px 62px;position:relative;font-size:17px}
+ol.q li::before{content:counter(q);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:9px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font:800 16px 'Space Grotesk',sans-serif}
+.rec{margin-top:10px}.rec audio{width:100%;margin-top:10px}
+.recbtn.live{background:#d62d20;color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+.saved-list{background:var(--paper);border:1px dashed var(--soft);border-radius:14px;padding:14px 18px}
+.saved-list ul{margin:0 0 12px;padding-left:20px}
+.saved-list .empty{color:var(--soft);margin:0 0 10px}
+footer{margin-top:44px;color:var(--soft);font-size:14px}
+a{color:var(--accent)}
+.back{display:inline-block;margin:0 0 10px;font:13px 'JetBrains Mono',monospace;color:var(--soft);text-decoration:none}
+.card{display:block;position:relative;background:var(--paper);color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:16px;padding:20px 22px;margin:18px 0;box-shadow:6px 6px 0 var(--line);transition:transform .15s}
+.card:hover{transform:translate(-2px,-2px)}
+.card h2{font:800 28px 'Space Grotesk',sans-serif;margin:0 0 4px}
+.card p{margin:0 0 8px;color:var(--soft);font:400 18px 'Newsreader',serif}.card small{font:12.5px 'JetBrains Mono',monospace;color:var(--soft)}
+.card .lv{position:absolute;right:16px;top:16px;background:var(--accent);color:var(--accent-ink);border-radius:6px;padding:2px 10px;font:700 12.5px 'JetBrains Mono',monospace}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.heroart{order:-1}.heroart svg{max-width:260px}article.paper{padding:24px 20px;box-shadow:5px 5px 0 var(--line)}article.paper p{font-size:19.5px}.wrap{padding-top:18px}}
+body.t-cipher{--bg:#091014;--paper:#101b21;--ink:#e8f0ec;--soft:#92a8a0;--line:#1f3a36;--faint:rgba(232,240,236,.12);--accent:#46e3a0;--accent-ink:#04120c;--mark:rgba(70,227,160,.18);--hl:#f2d15b;--banner:#12262a;--bannerink:#cfe7dd;--btn:#46e3a0;--btnink:#04120c;--sheet:#14282b;--sheetink:#e8f0ec;--cardlabel:#46e3a0;--cardlabelink:#04120c}
+body.t-cipher{background:radial-gradient(ellipse at 75% -10%,#12332d 0,var(--bg) 55%) fixed}
+body.t-cipher .pill{background:transparent;border:1px solid var(--accent);color:var(--accent)}
+body.t-cipher h1{font:800 clamp(38px,7vw,78px)/1 'JetBrains Mono','Space Grotesk',monospace;letter-spacing:-.04em}
+body.t-cipher article.paper{box-shadow:none;border:1px solid var(--faint)}
+body.t-cipher article.paper p:first-child::first-letter{font-family:'JetBrains Mono',monospace}
+body.t-cipher section.box h2{font-family:'JetBrains Mono',monospace}
+/* Murkoff theme */
+body.t-murkoff{--bg:#0d0d0b;--paper:#161612;--ink:#ecebe4;--soft:#9b9a8e;--line:#2c2b22;--faint:rgba(236,235,228,.12);--accent:#f2c200;--accent-ink:#111;--mark:rgba(70,227,160,.18);--hl:#ffb02e;--banner:#20200f;--bannerink:#e8e3b8;--btn:#f2c200;--btnink:#111;--sheet:#1d1d17;--sheetink:#ecebe4;--cardlabel:#f2c200;--cardlabelink:#111}
+body.t-murkoff{background:radial-gradient(ellipse at 80% -10%,#2a2608 0,var(--bg) 55%) fixed}
+body.t-murkoff .pill{background:var(--accent);color:#111;border:0}
+body.t-murkoff .pill::before{background:#111}
+body.t-murkoff h1{font:800 clamp(46px,9vw,104px)/.92 'Space Grotesk',sans-serif;text-transform:uppercase;letter-spacing:-.02em}
+body.t-murkoff article.paper{box-shadow:none;border:1px solid var(--faint)}
+body.t-murkoff mark.g{background:rgba(70,227,160,.14);border-bottom-color:#46e3a0}
+body.t-murkoff .banner{background-image:repeating-linear-gradient(45deg,#f2c200 0 10px,#111 10px 20px);background-size:100% 6px;background-repeat:no-repeat;background-position:top}
+body.t-murkoff section.box h2,body.t-murkoff .sch h2{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.02em}
+.nw{background:rgba(242,194,0,.22);border-bottom:2px solid #f2c200;border-radius:3px;padding:0 2px}
+.sch{margin:22px 0;background:var(--paper);border:1px solid var(--faint);border-radius:16px;padding:18px 20px}
+.sch h2{font:800 26px 'Space Grotesk',sans-serif;margin:0 0 4px}
+.schsub{margin:0 0 12px;color:var(--soft);font-size:14.5px}
+ol.blocks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+ol.blocks li{border:1px solid var(--faint);border-radius:12px;background:rgba(255,255,255,.02)}
+ol.blocks li.done{opacity:.55}
+ol.blocks li.done .bt b{text-decoration:line-through}
+ol.blocks label{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;cursor:pointer}
+ol.blocks input{margin-top:5px;width:19px;height:19px;accent-color:var(--accent);flex:none}
+.tm{flex:none;min-width:58px;font:700 13px 'JetBrains Mono',monospace;color:var(--accent-ink);background:var(--accent);border-radius:6px;padding:3px 8px;text-align:center;margin-top:1px}
+.bt b{display:block;font-size:16px}.bt{font-size:14.5px;color:var(--soft)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px}
+.week div{border:1px solid var(--faint);border-radius:10px;padding:8px 6px;text-align:center;font-size:12.5px;color:var(--soft)}
+.week b{display:block;color:var(--ink);font:800 13px 'Space Grotesk',sans-serif}
+.week .today{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}.week .today b{color:var(--accent-ink)}
+li.tq .tbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.tcount{font:800 30px 'JetBrains Mono',monospace;min-width:64px}
+.tprog{flex:1;min-width:120px;height:8px;background:var(--faint);border-radius:6px;overflow:hidden}.tprog i{display:block;height:100%;width:0;background:var(--accent)}
+.tgo.on{background:#d62d20;color:#fff;animation:pulse 1s infinite}
+.tst{margin-top:8px;font-size:14.5px;color:var(--soft)}
+.tpb audio{width:100%;margin-top:8px}
+.tsend{margin-top:10px}
+li.tq.sent .tsend{opacity:.6}
+@media(max-width:560px){.week{grid-template-columns:repeat(4,1fr)}.tm{min-width:52px}}
+</style></head><body class="t-murkoff">
+<div class="wrap">
+<a class="back" href="../../index.html">← all articles</a><br>
+<span class="pill">Gaming · Horror · Season 8</span>
+<div class="hero">
+ <div><h1>Outlast<br><em>Trials</em></h1><p class="lede">A giant corporation, a false promise and a new hound that never stops hunting: inside The Outlast Trials.</p><div class="meta">Reading · <b>C1</b> · 302 words · tap any word</div></div>
+ <div class="heroart"><svg viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Warning sign with an eye and a keyhole">
+<defs><pattern id="st" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="24" fill="#f2c200"/><rect x="12" width="12" height="24" fill="#111"/></pattern>
+<radialGradient id="mg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f2c200" stop-opacity=".35"/><stop offset="1" stop-color="#f2c200" stop-opacity="0"/></radialGradient></defs>
+<circle cx="200" cy="160" r="150" fill="url(#mg)"/>
+<rect x="70" y="38" width="260" height="244" rx="14" fill="#171714" stroke="#f2c200" stroke-width="5"/>
+<rect x="70" y="38" width="260" height="30" rx="10" fill="url(#st)"/><rect x="70" y="252" width="260" height="30" rx="10" fill="url(#st)"/>
+<g fill="none" stroke="#ecebe4" stroke-width="5"><path d="M110 160c26-40 56-60 90-60s64 20 90 60c-26 40-56 60-90 60s-64-20-90-60z"/></g>
+<circle cx="200" cy="160" r="30" fill="#f2c200"/><circle cx="200" cy="160" r="13" fill="#111"/><circle cx="192" cy="152" r="5" fill="#ecebe4"/>
+<g fill="#ecebe4" font-family="JetBrains Mono,monospace" font-weight="700" font-size="15" letter-spacing="3"><text x="124" y="94">TRIAL IN PROGRESS</text></g>
+<g fill="#9b9a8e" font-family="JetBrains Mono,monospace" font-size="12"><text x="94" y="246">SUBJECT: REAGENT · KEEP CALM</text></g>
+</svg>
+</div>
+</div>
+<div class="tl"><div><b>1959</b>the story is set at the height of the Cold War</div><div><b>Trial 1</b>volunteers are tricked and locked in Sinyala</div><div><b>Up to 4</b>players can survive together</div><div><b>8 Dec 2026</b>Season 8: Project Cerberus</div><div><b>New</b>Whitehorn and the Mongrel</div></div>
+<div class="banner"><span>Нажми на любое слово, чтобы увидеть перевод. Сначала попробуй понять смысл без подсказок.</span></div>
+<section class="sch"><h2>Today's trial schedule</h2>
+<p class="schsub">One daily session · about 50 minutes · tick each block when it is done (<span id="schmsg"></span>)</p>
+<ol class="blocks">
+<li><label><input type="checkbox"><span class="tm">10 min</span><span class="bt"><b>Warm-up: shadowing</b>Play any US clip and repeat it one second behind the speaker. Copy the rhythm, not only the words.</span></label></li>
+<li><label><input type="checkbox"><span class="tm">10 min</span><span class="bt"><b>Words: your C1 trainer</b>Open <a href="https://alinaparam.github.io/words/alina-c1/" target="_blank" rel="noopener">My C1 words</a>. Do Cards, then Sentences and Text.</span></label></li>
+<li><label><input type="checkbox"><span class="tm">3 min</span><span class="bt"><b>Rules refresh</b>Open “Quick refresh” below and read the three structures once, slowly.</span></label></li>
+<li><label><input type="checkbox"><span class="tm">10 min</span><span class="bt"><b>Read the article</b>Read it twice. First without tapping, then tap every word you do not know. Yellow words are today's new vocabulary.</span></label></li>
+<li><label><input type="checkbox"><span class="tm">10 min</span><span class="bt"><b>Speak on the clock</b>Five questions, 90 seconds each. Press Start, get ready for 5 seconds, then keep talking until the timer ends. Do not stop to correct yourself.</span></label></li>
+<li><label><input type="checkbox"><span class="tm">7 min</span><span class="bt"><b>Listen back and send</b>Listen to your answers, redo the weakest one, then press “Send this answer”. I will check them.</span></label></li>
+</ol>
+<div class="week"><div><b>Mon</b>cleft</div><div><b>Tue</b>inversion</div><div><b>Wed</b>subjunctive</div><div><b>Thu</b>new words in speech</div><div><b>Fri</b>retell in 1 minute</div><div><b>Sat</b>free talk</div><div><b>Sun</b>review and best answer</div></div>
+</section>
+<details class="rules"><summary>Quick refresh: cleft, inversion, subjunctive</summary>
+<h3>1. Cleft sentences: put one idea in the spotlight</h3>
+<p><b>It + be + focus + that / who…</b> <span class="ex">It is his relentless pursuit that makes him terrifying.</span></p>
+<p><b>What + clause + be + focus</b> <span class="ex">What remains ambiguous is who is really in control.</span></p>
+<h3>2. Inversion: helper verb BEFORE the subject</h3>
+<p>After a negative or limiting word: <span class="ex">Never before has the game offered such a villain. · Hardly had the trial begun when… · Not only are the trials harrowing, but… · Only then did I realise…</span></p>
+<h3>3. Subjunctive: the base verb, with no -s and no tense</h3>
+<p>After <b>demand, insist, suggest, recommend, propose</b> and <b>it is essential / vital / crucial that</b>: <span class="ex">It is essential that players stay calm. · I suggest that you start with a group. · I'd insist that my team not split up.</span></p>
+<p>Unreal situations: <span class="ex">If I were a new Reagent, I would never go alone.</span></p>
+<p><i>Highlighted in the text: these structures (mint underline). New vocabulary is yellow.</i></p></details>
+<div class="cardwrap"><span class="cardlabel">SUBJECT FILE · SINYALA FACILITY</span><article class="paper" id="art"><p><span class="w" data-t="артикль (определённый)">The</span> <span class="w" data-t="Outlast (название серии игр)">Outlast</span> <span class="w" data-t="испытания">Trials</span> <span class="w" data-t="есть, является">is</span> <span class="w" data-t="артикль «один»">a</span> <span class="w" data-t="ужасы (жанр)">horror</span> <span class="w" data-t="игра">game</span> <span class="w" data-t="в">in</span> <span class="w" data-t="который">which</span> <mark class="g"><span class="w" data-t="это">it</span> <span class="w" data-t="есть, является">is</span> <span class="w" data-t="не">not</span> <span class="w" data-t="оружие">weapons</span> <span class="w" data-t="что">that</span> <span class="w" data-t="спасать">save</span> <span class="w" data-t="ты">you</span>, <span class="w" data-t="но">but</span></mark> <span class="w" data-t="твой">your</span> <span class="nw"><span class="w" data-t="смелость, выдержка">nerve</span></span>. <span class="w" data-t="это">It</span> <span class="w" data-t="был">was</span> <span class="w" data-t="сделанных, созданных">made</span> <span class="w" data-t="(кем)">by</span> <span class="w" data-t="красный">Red</span> <span class="w" data-t="Баррелс (название студии)">Barrels</span>, <span class="w" data-t="артикль «один»">a</span> <span class="w" data-t="как известно, знаменито">famously</span> <span class="nw"><span class="w" data-t="компактный, без лишнего">lean</span></span> <span class="w" data-t="канадский">Canadian</span> <span class="w" data-t="студия">studio</span>, <span class="w" data-t="и">and</span> <span class="w" data-t="это">it</span> <span class="w" data-t="есть, является">is</span> <span class="w" data-t="артикль «один»">a</span> <span class="w" data-t="приквел (история до основных событий)">prequel</span> <span class="w" data-t="к, чтобы">to</span> <span class="w" data-t="артикль (определённый)">the</span> <span class="w" data-t="сначала">first</span> <span class="w" data-t="два">two</span> <span class="w" data-t="Outlast (название серии игр)">Outlast</span> <span class="w" data-t="игры">games</span>. <span class="w" data-t="артикль (определённый)">The</span> <span class="w" data-t="история">story</span> <span class="w" data-t="берёт; (о событиях) происходит">takes</span> <span class="w" data-t="место">place</span> <span class="w" data-t="в">in</span> 1959, <span class="w" data-t="в">at</span> <span class="w" data-t="артикль (определённый)">the</span> <span class="w" data-t="разгар, пик">height</span> <span class="w" data-t="из, о">of</span> <span class="w" data-t="артикль (определённый)">the</span> <span class="w" data-t="холодный">Cold</span> <span class="w" data-t="война">War</span>.</p><p><span class="w" data-t="ты">You</span> <span class="w" data-t="играть">play</span> <span class="w" data-t="артикль «один»">a</span> <span class="w" data-t="реагент (в игре: подопытный)">Reagent</span>, <span class="w" data-t="артикль «один»">a</span> <span class="w" data-t="испытание, тест">test</span> <span class="w" data-t="подопытный; тема">subject</span> <span class="w" data-t="из, о">of</span> <span class="w" data-t="артикль (определённый)">the</span> <span class="w" data-t="Мюрков (вымышленная корпорация)">Murkoff</span> <span class="w" data-t="корпорация">Corporation</span>, <span class="w" data-t="артикль «один»">a</span> <span class="w" data-t="гигантский">giant</span> <span class="nw"><span class="w" data-t="конгломерат (огромная компания, владеющая многими другими)">conglomerate</span></span> <span class="w" data-t="что">that</span> <span class="w" data-t="завербовала">recruited</span> <span class="w" data-t="добровольцы">volunteers</span> <span class="w" data-t="под">under</span> <span class="w" data-t="артикль (определённый)">the</span> <span class="nw"><span class="w" data-t="предлог, ложный повод">pretext</span></span> <span class="w" data-t="из, о">of</span> <span class="w" data-t="артикль «один»">a</span> <span class="w" data-t="полезный">helpful</span> <span class="w" data-t="медицинский">medical</span> <span class="w" data-t="программа">programme</span>. <mark class="g"><span class="w" data-t="что">What</span> <span class="w" data-t="артикль (определённый)">the</span> <span class="w" data-t="добровольцы">volunteers</span> <span class="w" data-t="(вспомогательный глагол)">did</span> <span class="w" data-t="не">not</span> <span class="w" data-t="знать">know</span> <span class="w" data-t="был">was</span> <span class="w" data-t="что">that</span></mark> <span class="w" data-t="они">they</span> <span class="w" data-t="бы">would</span> <span class="w" data-t="быть">be</span> <span class="w" data-t="запертые">locked</span> <span class="w" data-t="внутри">inside</span> <span class="w" data-t="артикль (определённый)">the</span> <span class="w" data-t="Синьяла (название комплекса)">Sinyala</span> <span class="w" data-t="объект, учреждение">Facility</span> <span class="w" data-t="в">in</span> <span class="w" data-t="Аризона">Arizona</span> <span class="w" data-t="и">and</span> <span class="w" data-t="прогнаны, подвергнуты">pushed</span> <span class="w" data-t="через, сквозь">through</span> <span class="w" data-t="жестокий">brutal</span> “<span class="w" data-t="испытания">trials</span>”. <mark class="g"><span class="w" data-t="едва">Hardly</span> <span class="w" data-t="имел">had</span> <span class="w" data-t="артикль (определённый)">the</span> <span class="w" data-t="сначала">first</span> <span class="w" data-t="испытание">trial</span> <span class="w" data-t="начато">begun</span> <span class="w" data-t="когда">when</span></mark> <span class="w" data-t="это">it</span> <span class="w" data-t="стало">became</span> <span class="w" data-t="ясно">clear</span> <span class="w" data-t="что">that</span> <span class="w" data-t="никто">nobody</span> <span class="w" data-t="там">there</span> <span class="w" data-t="хотел">wanted</span> <span class="w" data-t="к, чтобы">to</span> <span class="w" data-t="вылечить">cure</span> <span class="w" data-t="кто-либо">anyone</span>.</p><p><span class="w" data-t="артикль (определённый)">The</span> <span class="w" data-t="испытания">trials</span> <span class="w" data-t="может">can</span> <span class="w" data-t="быть">be</span> <span class="w" data-t="сыгран">played</span> <span class="w" data-t="один, в одиночку">alone</span> <span class="w" data-t="или">or</span> <span class="w" data-t="с">with</span> <span class="w" data-t="вверх">up</span> <span class="w" data-t="к, чтобы">to</span> <span class="w" data-t="четыре">four</span> <span class="w" data-t="люди">people</span>. <mark class="g"><span class="w" data-t="не">Not</span> <span class="w" data-t="только">only</span> <span class="w" data-t="есть, являются">are</span></mark> <span class="w" data-t="они">they</span> <span class="nw"><span class="w" data-t="мучительный, душераздирающий">harrowing</span></span>, <mark class="g"><span class="w" data-t="но">but</span> <span class="w" data-t="артикль (определённый)">the</span> <span class="w" data-t="целый, весь">whole</span> <span class="w" data-t="атмосфера">atmosphere</span> <span class="w" data-t="есть, является">is</span> <span class="w" data-t="также">also</span></mark> <span class="w" data-t="глубоко">deeply</span> <span class="nw"><span class="w" data-t="жуткий, связанный со смертью">macabre</span></span>, <span class="w" data-t="полный">full</span> <span class="w" data-t="из, о">of</span> <span class="w" data-t="тёмный">dark</span> <span class="w" data-t="шутки">jokes</span> <span class="w" data-t="и">and</span> <span class="w" data-t="жестокий">cruel</span> <span class="w" data-t="эксперименты">experiments</span>. <span class="w" data-t="артикль (определённый)">The</span> <span class="w" data-t="игра">game</span> <span class="w" data-t="никогда">never</span> <span class="w" data-t="объясняет">explains</span> <span class="w" data-t="всё">everything</span>: <mark class="g"><span class="w" data-t="что">what</span> <span class="w" data-t="остаётся">remains</span> <span class="nw"><span class="w" data-t="неоднозначный, неясный">ambiguous</span></span> <span class="w" data-t="есть, является">is</span></mark> <span class="w" data-t="кто">who</span> <span class="w" data-t="есть, является">is</span> <span class="w" data-t="на самом деле">really</span> <span class="w" data-t="в">in</span> <span class="w" data-t="контроль, управление">control</span> <span class="w" data-t="за, позади">behind</span> <span class="w" data-t="артикль (определённый)">the</span> <span class="w" data-t="кулисы, сцены">scenes</span>.</p><p><span class="w" data-t="в">In</span> <span class="w" data-t="декабрь">December</span> 2026 <span class="w" data-t="артикль (определённый)">the</span> <span class="w" data-t="игра">game</span> <span class="w" data-t="получили">received</span> <span class="w" data-t="его, её (о предмете)">its</span> <span class="w" data-t="восьмой">eighth</span> <span class="w" data-t="сезон">season</span>, <span class="w" data-t="проект">Project</span> <span class="w" data-t="Цербер">Cerberus</span>. <span class="w" data-t="это">It</span> <span class="w" data-t="добавляет">adds</span> <span class="w" data-t="два">two</span> <span class="w" data-t="новый">new</span> <span class="w" data-t="злодеи">villains</span>: <span class="w" data-t="Прескотт">Prescott</span> <span class="w" data-t="Уайтхорн (фамилия)">Whitehorn</span>, <span class="w" data-t="известный">known</span> <span class="w" data-t="как">as</span> <span class="w" data-t="артикль (определённый)">the</span> <span class="w" data-t="генерал">General</span>, <span class="w" data-t="и">and</span> <span class="w" data-t="артикль (определённый)">the</span> <span class="w" data-t="дворняга (имя злодея)">Mongrel</span>, <span class="w" data-t="артикль «один»">a</span> <span class="w" data-t="бывший">former</span> <span class="w" data-t="Мюрков (вымышленная корпорация)">Murkoff</span> <span class="w" data-t="сотрудник">employee</span> <span class="w" data-t="по имени">named</span> <span class="w" data-t="Клайд">Clyde</span> <span class="w" data-t="Перри (фамилия)">Perry</span>. <span class="w" data-t="он">He</span> <span class="w" data-t="был">was</span> <span class="w" data-t="оказался; «turn up» = обнаружиться">turned</span> <span class="w" data-t="в, внутрь">into</span> <span class="w" data-t="артикль «один»">a</span> <span class="w" data-t="охотящийся">hunting</span> <span class="w" data-t="существо">creature</span> <span class="w" data-t="что">that</span> <span class="w" data-t="подчиняется">obeys</span> <span class="w" data-t="только">only</span> <span class="w" data-t="его">his</span> <span class="w" data-t="хозяин">master</span>. <mark class="g"><span class="w" data-t="никогда">Never</span> <span class="w" data-t="раньше, прежде">before</span> <span class="w" data-t="имеет">has</span></mark> <span class="w" data-t="артикль (определённый)">the</span> <span class="w" data-t="игра">game</span> <mark class="g"><span class="w" data-t="предложила">offered</span></mark> <span class="w" data-t="артикль «один»">an</span> <span class="w" data-t="враг">enemy</span> <span class="w" data-t="кто">who</span> <span class="w" data-t="работает">works</span> <span class="w" data-t="любить, нравиться">like</span> <span class="w" data-t="артикль «один»">a</span> <span class="nw"><span class="w" data-t="ищейка (собака, находящая людей по запаху)">bloodhound</span></span>: <span class="w" data-t="он">he</span> <span class="w" data-t="оставляет">leaves</span> <span class="w" data-t="ловушки">traps</span>, <span class="w" data-t="и">and</span> <span class="w" data-t="если">if</span> <span class="w" data-t="ты">you</span> <span class="w" data-t="начать">start</span> <span class="w" data-t="кровотечение; истекающий кровью">bleeding</span>, <span class="w" data-t="он">he</span> <span class="w" data-t="находит">finds</span> <span class="w" data-t="ты">you</span>.</p><p><mark class="g"><span class="w" data-t="это">It</span> <span class="w" data-t="есть, является">is</span> <span class="w" data-t="его">his</span> <span class="nw"><span class="w" data-t="неумолимый, не знающий усталости">relentless</span></span> <span class="w" data-t="преследование">pursuit</span> <span class="w" data-t="что">that</span> <span class="w" data-t="делает">makes</span></mark> <span class="w" data-t="артикль (определённый)">the</span> <span class="w" data-t="дворняга (имя злодея)">Mongrel</span> <span class="w" data-t="поэтому">so</span> <span class="w" data-t="пугающий">frightening</span>. <span class="w" data-t="если">If</span> <span class="w" data-t="ты">you</span> <span class="w" data-t="получать">get</span> <span class="w" data-t="пойман">caught</span>, <span class="w" data-t="там">there</span> <span class="w" data-t="есть, является">is</span> <span class="w" data-t="нет">no</span> <span class="w" data-t="способ, путь">way</span> <span class="w" data-t="к, чтобы">to</span> <span class="w" data-t="договариваться">negotiate</span>. <mark class="g"><span class="w" data-t="это">It</span> <span class="w" data-t="есть, является">is</span> <span class="w" data-t="крайне важный, необходимый">essential</span> <span class="w" data-t="что">that</span></mark> <span class="w" data-t="новый">new</span> <span class="w" data-t="игроки">players</span> <mark class="g"><span class="w" data-t="оставаться">stay</span></mark> <span class="w" data-t="спокойный">calm</span> <span class="w" data-t="и">and</span> <mark class="g"><span class="w" data-t="работать">work</span></mark> <span class="w" data-t="вместе">together</span>, <span class="w" data-t="и">and</span> <mark class="g"><span class="w" data-t="если">if</span> <span class="w" data-t="я">I</span> <span class="w" data-t="был бы">were</span></mark> <span class="w" data-t="артикль «один»">a</span> <span class="w" data-t="новичок">rookie</span> <span class="w" data-t="реагент (в игре: подопытный)">Reagent</span>, <span class="w" data-t="я">I</span> <span class="w" data-t="бы">would</span> <span class="w" data-t="настаивать">insist</span> <span class="w" data-t="что">that</span> <span class="w" data-t="мой">my</span> <span class="w" data-t="команда">team</span> <mark class="g"><span class="w" data-t="не">not</span> <span class="w" data-t="разделиться">split</span></mark> <span class="w" data-t="вверх">up</span>. <mark class="g"><span class="w" data-t="я">I</span> <span class="w" data-t="предполагать, намекать">suggest</span> <span class="w" data-t="что">that</span></mark> <span class="w" data-t="ты">you</span> <mark class="g"><span class="w" data-t="начинать">begin</span></mark> <span class="w" data-t="с">with</span> <span class="w" data-t="друзья">friends</span>, <span class="w" data-t="потому что">because</span> <span class="w" data-t="артикль «один»">a</span> <span class="w" data-t="ночь">night</span> <span class="w" data-t="с">with</span> <span class="w" data-t="незнакомцы">strangers</span> <span class="w" data-t="может">can</span> <span class="w" data-t="быть">be</span> <span class="w" data-t="артикль «один»">a</span> <span class="w" data-t="очень">very</span> <span class="w" data-t="долгий">long</span> <span class="w" data-t="один">one</span>.</p></article></div>
+<section class="box"><h2>Let's talk</h2><ol class="q"><li class="tq" data-i="0" data-q="What makes a horror game truly scary: the monster, the atmosphere or the story? Use a cleft sentence: “What scares me most is…” or “It is … that…”."><span class="w" data-t="что">What</span> <span class="w" data-t="делает">makes</span> <span class="w" data-t="артикль «один»">a</span> <span class="w" data-t="ужасы (жанр)">horror</span> <span class="w" data-t="игра">game</span> <span class="w" data-t="по-настоящему">truly</span> <span class="w" data-t="страшный">scary</span>: <span class="w" data-t="артикль (определённый)">the</span> <span class="w" data-t="монстр">monster</span>, <span class="w" data-t="артикль (определённый)">the</span> <span class="w" data-t="атмосфера">atmosphere</span> <span class="w" data-t="или">or</span> <span class="w" data-t="артикль (определённый)">the</span> <span class="w" data-t="история">story</span>? <span class="w" data-t="использовать">Use</span> <span class="w" data-t="артикль «один»">a</span> <span class="w" data-t="расщеплённое предложение">cleft</span> <span class="w" data-t="предложение">sentence</span>: “<span class="w" data-t="что">What</span> <span class="w" data-t="пугает">scares</span> <span class="w" data-t="мне, меня">me</span> <span class="w" data-t="больше всего">most</span> <span class="w" data-t="есть, является">is</span>…” <span class="w" data-t="или">or</span> “<span class="w" data-t="это">It</span> <span class="w" data-t="есть, является">is</span> … <span class="w" data-t="что">that</span>…”.<div class="tbar"><button class="tgo">▶ Start · 90 s</button><span class="tcount">1:30</span><div class="tprog"><i></i></div></div><div class="tst"></div><div class="tpb"></div><button class="tsend" hidden>📩 Send this answer</button></li><li class="tq" data-i="1" data-q="A new player is about to enter their first trial. Give them advice with the subjunctive: “I suggest that…”, “It is essential that…”, “I would insist that…”."><span class="w" data-t="артикль «один»">A</span> <span class="w" data-t="новый">new</span> <span class="w" data-t="игрок">player</span> <span class="w" data-t="есть, является">is</span> <span class="w" data-t="о">about</span> <span class="w" data-t="к, чтобы">to</span> <span class="w" data-t="войти">enter</span> <span class="w" data-t="их">their</span> <span class="w" data-t="сначала">first</span> <span class="w" data-t="испытание">trial</span>. <span class="w" data-t="дать">Give</span> <span class="w" data-t="им">them</span> <span class="w" data-t="совет">advice</span> <span class="w" data-t="с">with</span> <span class="w" data-t="артикль (определённый)">the</span> <span class="w" data-t="сослагательное наклонение (форма глагола после that)">subjunctive</span>: “<span class="w" data-t="я">I</span> <span class="w" data-t="предполагать, намекать">suggest</span> <span class="w" data-t="что">that</span>…”, “<span class="w" data-t="это">It</span> <span class="w" data-t="есть, является">is</span> <span class="w" data-t="крайне важный, необходимый">essential</span> <span class="w" data-t="что">that</span>…”, “<span class="w" data-t="я">I</span> <span class="w" data-t="бы">would</span> <span class="w" data-t="настаивать">insist</span> <span class="w" data-t="что">that</span>…”.<div class="tbar"><button class="tgo">▶ Start · 90 s</button><span class="tcount">1:30</span><div class="tprog"><i></i></div></div><div class="tst"></div><div class="tpb"></div><button class="tsend" hidden>📩 Send this answer</button></li><li class="tq" data-i="2" data-q="Murkoff recruited volunteers under a pretext. Can you think of companies or people who hide their real goals? Use “pretext” and “Not only… but also…”."><span class="w" data-t="Мюрков (вымышленная корпорация)">Murkoff</span> <span class="w" data-t="завербовала">recruited</span> <span class="w" data-t="добровольцы">volunteers</span> <span class="w" data-t="под">under</span> <span class="w" data-t="артикль «один»">a</span> <span class="w" data-t="предлог, ложный повод">pretext</span>. <span class="w" data-t="может">Can</span> <span class="w" data-t="ты">you</span> <span class="w" data-t="думать">think</span> <span class="w" data-t="из, о">of</span> <span class="w" data-t="компании">companies</span> <span class="w" data-t="или">or</span> <span class="w" data-t="люди">people</span> <span class="w" data-t="кто">who</span> <span class="w" data-t="скрывать">hide</span> <span class="w" data-t="их">their</span> <span class="w" data-t="настоящий">real</span> <span class="w" data-t="цели">goals</span>? <span class="w" data-t="использовать">Use</span> “<span class="w" data-t="предлог, ложный повод">pretext</span>” <span class="w" data-t="и">and</span> “<span class="w" data-t="не">Not</span> <span class="w" data-t="только">only</span>… <span class="w" data-t="но">but</span> <span class="w" data-t="также">also</span>…”.<div class="tbar"><button class="tgo">▶ Start · 90 s</button><span class="tcount">1:30</span><div class="tprog"><i></i></div></div><div class="tst"></div><div class="tpb"></div><button class="tsend" hidden>📩 Send this answer</button></li><li class="tq" data-i="3" data-q="Describe the scariest or most harrowing moment you have ever had in a game, film or real life. Use “Never have I…” or “Hardly had… when…”."><span class="w" data-t="описать">Describe</span> <span class="w" data-t="артикль (определённый)">the</span> <span class="w" data-t="самый страшный">scariest</span> <span class="w" data-t="или">or</span> <span class="w" data-t="больше всего">most</span> <span class="w" data-t="мучительный, душераздирающий">harrowing</span> <span class="w" data-t="момент">moment</span> <span class="w" data-t="ты">you</span> <span class="w" data-t="иметь">have</span> <span class="w" data-t="когда-либо">ever</span> <span class="w" data-t="имел">had</span> <span class="w" data-t="в">in</span> <span class="w" data-t="артикль «один»">a</span> <span class="w" data-t="игра">game</span>, <span class="w" data-t="фильм">film</span> <span class="w" data-t="или">or</span> <span class="w" data-t="настоящий">real</span> <span class="w" data-t="жизнь">life</span>. <span class="w" data-t="использовать">Use</span> “<span class="w" data-t="никогда">Never</span> <span class="w" data-t="иметь">have</span> <span class="w" data-t="я">I</span>…” <span class="w" data-t="или">or</span> “<span class="w" data-t="едва">Hardly</span> <span class="w" data-t="имел">had</span>… <span class="w" data-t="когда">when</span>…”.<div class="tbar"><button class="tgo">▶ Start · 90 s</button><span class="tcount">1:30</span><div class="tprog"><i></i></div></div><div class="tst"></div><div class="tpb"></div><button class="tsend" hidden>📩 Send this answer</button></li><li class="tq" data-i="4" data-q="Retell the article in your own words. Include at least six new words: nerve, lean, conglomerate, pretext, harrowing, macabre, ambiguous, relentless, bloodhound."><span class="w" data-t="пересказать">Retell</span> <span class="w" data-t="артикль (определённый)">the</span> <span class="w" data-t="статья">article</span> <span class="w" data-t="в">in</span> <span class="w" data-t="твой">your</span> <span class="w" data-t="собственный">own</span> <span class="w" data-t="слова">words</span>. <span class="w" data-t="включить">Include</span> <span class="w" data-t="в">at</span> <span class="w" data-t="по меньшей мере">least</span> <span class="w" data-t="шесть">six</span> <span class="w" data-t="новый">new</span> <span class="w" data-t="слова">words</span>: <span class="w" data-t="смелость, выдержка">nerve</span>, <span class="w" data-t="компактный, без лишнего">lean</span>, <span class="w" data-t="конгломерат (огромная компания, владеющая многими другими)">conglomerate</span>, <span class="w" data-t="предлог, ложный повод">pretext</span>, <span class="w" data-t="мучительный, душераздирающий">harrowing</span>, <span class="w" data-t="жуткий, связанный со смертью">macabre</span>, <span class="w" data-t="неоднозначный, неясный">ambiguous</span>, <span class="w" data-t="неумолимый, не знающий усталости">relentless</span>, <span class="w" data-t="ищейка (собака, находящая людей по запаху)">bloodhound</span>.<div class="tbar"><button class="tgo">▶ Start · 90 s</button><span class="tcount">1:30</span><div class="tprog"><i></i></div></div><div class="tst"></div><div class="tpb"></div><button class="tsend" hidden>📩 Send this answer</button></li></ol></section>
+<section class="box"><h2>My words</h2><div class="saved-list"><div id="sl"></div><div class="row"><button id="cp">Copy for Termin</button> <button id="cl" class="ghost">Clear</button></div></div></section>
+<footer>Sources: <a href="https://en.wikipedia.org/wiki/The_Outlast_Trials" target="_blank" rel="noopener">Wikipedia: The Outlast Trials</a> · <a href="https://www.gameleap.com/articles/the-outlast-trials-project-cerberus-adds-whitehorn-the-mongrel" target="_blank" rel="noopener">GameLeap: Project Cerberus</a> · <a href="https://powerupgaming.co.uk/2026/12/07/the-outlast-trials-who-is-clyde-perry-everything-you-need-to-know-before-project-cerberus/" target="_blank" rel="noopener">Power Up Gaming: Who is Clyde Perry</a></footer>
+</div>
+<div class="sheet" id="sh"><div class="en" id="en"></div><div class="ru" id="ru"></div><div class="row"><button id="sp">🔊 Listen</button><button id="sv" class="ghost">☆ Save word</button><button id="x" class="ghost">Close</button></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js"></script>
+<script>
+(function(){
+var SECS=90,PREP=5,URL_="https://script.google.com/macros/s/AKfycbz7Rx8FBurFPPhw6OGaLfeUcIEJfpUE8ZE5pBdfu_Bn5g98N1me35lxyk5-n-wmnZCVSw/exec",KEY="hmw-voice-7r4k",STUDENT="Алина (Reading Room)";
+var $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var fmt=function(t){t=Math.max(0,Math.ceil(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+/* schedule: tick boxes (remembered per day), highlight today in the week strip */
+var day=new Date().toISOString().slice(0,10),SK='sched-'+location.pathname+day;
+var ticks={};try{ticks=JSON.parse(localStorage.getItem(SK)||'{}')}catch(e){}
+$$('.sch input[type=checkbox]').forEach(function(c,i){c.checked=!!ticks[i];c.closest('li').classList.toggle('done',c.checked);
+ c.onchange=function(){ticks[i]=c.checked;c.closest('li').classList.toggle('done',c.checked);try{localStorage.setItem(SK,JSON.stringify(ticks))}catch(e){};var n=$$('.sch input:checked').length,t=$$('.sch input[type=checkbox]').length;var m=document.getElementById('schmsg');if(m)m.textContent=n+' / '+t+' blocks done'+(n==t?' · trial complete ✓':'');};});
+var m0=document.getElementById('schmsg');if(m0){var n0=$$('.sch input:checked').length;m0.textContent=n0+' / '+$$('.sch input[type=checkbox]').length+' blocks done';}
+var wd=(new Date().getDay()+6)%7;var wk=$$('.week div')[wd];if(wk)wk.classList.add('today');
+/* mp3 encoder */
+function enc(f,inRate){var rate=22050,r=inRate/rate,n=Math.floor(f.length/r),pcm=new Int16Array(n);
+ for(var i=0;i<n;i++){var x=i*r,j=Math.floor(x),t=x-j,v=(f[j]||0)*(1-t)+(f[j+1]||0)*t;pcm[i]=Math.max(-1,Math.min(1,v))*32767;}
+ var e=new lamejs.Mp3Encoder(1,rate,48),out=[];for(var k=0;k<n;k+=1152){var b=e.encodeBuffer(pcm.subarray(k,k+1152));if(b.length)out.push(b);}
+ var z=e.flush();if(z.length)out.push(z);return new Blob(out,{type:'audio/mpeg'});}
+var b64=function(blob){return new Promise(function(r){var fr=new FileReader();fr.onload=function(){r(fr.result.split(',')[1])};fr.readAsDataURL(blob)})};
+var cur=null,TOTAL=$$('.tq').length;
+$$('.tq').forEach(function(box){
+ var go=box.querySelector('.tgo'),cnt=box.querySelector('.tcount'),bar=box.querySelector('.tprog i'),st=box.querySelector('.tst'),pb=box.querySelector('.tpb'),snd=box.querySelector('.tsend'),mp3=null,idx=+box.dataset.i;
+ go.onclick=async function(){
+  if(cur&&cur.box===box){cur.stop();return;}
+  if(cur)cur.stop();
+  var AC=window.AudioContext||window.webkitAudioContext,ac=new AC();try{await ac.resume()}catch(e){}
+  var stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){ac.close();st.textContent='⚠️ Microphone is blocked. Allow it in the browser and try again.';return;}
+  var src=ac.createMediaStreamSource(stream),proc=ac.createScriptProcessor(4096,1,1),mute=ac.createGain(),chunks=[],rec=false,done=false;
+  mute.gain.value=0;proc.onaudioprocess=function(e){if(rec)chunks.push(new Float32Array(e.inputBuffer.getChannelData(0)))};
+  src.connect(proc);proc.connect(mute);mute.connect(ac.destination);
+  pb.innerHTML='';snd.hidden=true;box.classList.remove('done','sent');
+  var t0=Date.now(),iv=null,prep=null;
+  var finish=function(){if(done)return;done=true;clearInterval(prep);clearInterval(iv);cur=null;try{src.disconnect();proc.disconnect();mute.disconnect()}catch(e){}
+   stream.getTracks().forEach(function(t){t.stop()});var rin=ac.sampleRate;ac.close&&ac.close();
+   go.classList.remove('on');go.textContent='↻ Again · '+SECS+' s';cnt.textContent=fmt(SECS);bar.style.width='0';st.textContent='Processing…';
+   setTimeout(function(){try{var len=0;chunks.forEach(function(c){len+=c.length});var f=new Float32Array(len),o=0;chunks.forEach(function(c){f.set(c,o);o+=c.length});
+    if(len<rin*1){st.textContent='⚠️ Too short. Try again.';return;}
+    mp3=enc(f,rin);box.classList.add('done');st.textContent='✓ Recorded ('+fmt(len/rin)+'). Listen to yourself, then send it:';
+    var a=document.createElement('audio');a.controls=true;a.src=URL.createObjectURL(mp3);pb.innerHTML='';pb.appendChild(a);snd.hidden=false;snd.disabled=false;snd.textContent='📩 Send this answer';}
+    catch(e){st.textContent='⚠️ Could not save the recording. Try again.'}},50);};
+  cur={stop:finish,box:box};go.classList.add('on');
+  var left=PREP;st.textContent='Get ready…';cnt.textContent='0:0'+left;go.textContent='■ Stop';bar.style.width='0';
+  prep=setInterval(function(){left--;if(left>0){cnt.textContent='0:0'+left;return;}clearInterval(prep);rec=true;t0=Date.now();st.textContent='Recording… speak!';
+   iv=setInterval(function(){var el=(Date.now()-t0)/1000;cnt.textContent=fmt(SECS-el);bar.style.width=Math.min(100,el/SECS*100)+'%';if(el>=SECS)finish();},200);},1000);
+ };
+ snd.onclick=async function(){if(!mp3)return;snd.disabled=true;snd.textContent='Sending…';
+  try{await fetch(URL_+'?voice=1',{method:'POST',mode:'no-cors',body:JSON.stringify({k:KEY,student:STUDENT,n:idx+1,total:TOTAL,q:box.dataset.q,audio:await b64(mp3)})});box.classList.add('sent');snd.textContent='Sent ✓';}
+  catch(e){snd.disabled=false;snd.textContent='Could not send. Tap to retry';}};
+});
+})();
+</script>
+
+<script>
+(function(){
+var sh=document.getElementById('sh'),en=document.getElementById('en'),ru=document.getElementById('ru'),cur=null,KEY='reading-saved';
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
+function store(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+var saved=load();
+function clean(t){return t.replace(/[’]/g,"'")}
+function renderList(){
+  var l=document.getElementById('sl'),k=Object.keys(saved);
+  l.innerHTML=k.length?'<ul>'+k.map(function(w){return '<li><b>'+w+'</b> - '+saved[w]+'</li>'}).join('')+'</ul>':'<p class="empty">Tap a word, then “Save word”.</p>';
+  document.querySelectorAll('.w').forEach(function(s){s.classList.toggle('saved',!!saved[clean(s.textContent).toLowerCase()])});
+}
+function close(){sh.classList.remove('show');if(cur)cur.classList.remove('on');cur=null}
+document.addEventListener('click',function(e){
+  var s=e.target.closest('.w');if(!s)return;
+  if(cur)cur.classList.remove('on');cur=s;s.classList.add('on');
+  en.textContent=clean(s.textContent);ru.textContent=s.dataset.t;
+  document.getElementById('sv').textContent=saved[en.textContent.toLowerCase()]?'★ Saved':'☆ Save word';
+  sh.classList.add('show');
+});
+document.getElementById('x').onclick=close;
+document.getElementById('sp').onclick=function(){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(en.textContent);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.getElementById('sv').onclick=function(){var w=en.textContent.toLowerCase();if(saved[w])delete saved[w];else saved[w]=ru.textContent;store(saved);this.textContent=saved[w]?'★ Saved':'☆ Save word';renderList()};
+document.getElementById('cp').onclick=function(){var t=Object.keys(saved).map(function(w){return w+' - '+saved[w]}).join('\n');try{navigator.clipboard.writeText(t);this.textContent='Copied ✓'}catch(e){}};
+document.getElementById('cl').onclick=function(){saved={};store(saved);renderList()};
+document.querySelectorAll('.rec').forEach(function(r){
+  var b=r.querySelector('.recbtn'),au=r.querySelector('audio'),mr=null,ch=[];
+  b.onclick=async function(){
+    if(mr&&mr.state==='recording'){mr.stop();return}
+    try{var st=await navigator.mediaDevices.getUserMedia({audio:true});ch=[];mr=new MediaRecorder(st);
+      mr.ondataavailable=function(e){ch.push(e.data)};
+      mr.onstop=function(){st.getTracks().forEach(function(t){t.stop()});au.src=URL.createObjectURL(new Blob(ch,{type:mr.mimeType}));au.hidden=false;b.textContent='🎙 Record again';b.classList.remove('live')};
+      mr.start();b.textContent='■ Stop';b.classList.add('live');au.hidden=true}
+    catch(e){b.textContent='Microphone is blocked'}
+  };
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+renderList();
+})();
+</script></body></html>

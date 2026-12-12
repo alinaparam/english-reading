@@ -8,9 +8,9 @@ def load(p):
     s = importlib.util.spec_from_file_location("a_" + os.path.basename(p)[:-3], p); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
 
 def wrap(text, D, missing):
-    parts = re.split(r"(\[\[.*?\]\])", text)
+    parts = re.split(r"(\[\[.*?\]\]|\{\{.*?\}\})", text)
     if len(parts) > 1:
-        return "".join(f'<mark class="g">{wrap(p[2:-2], D, missing)}</mark>' if p.startswith("[[") else wrap(p, D, missing) for p in parts)
+        return "".join(f'<mark class="g">{wrap(p[2:-2], D, missing)}</mark>' if p.startswith("[[") else f'<span class="nw">{wrap(p[2:-2], D, missing)}</span>' if p.startswith("{{") else wrap(p, D, missing) for p in parts)
     out = []
     for t in TOKEN.findall(text):
         k = t.lower().replace("’", "'")
@@ -29,12 +29,16 @@ cards = []
 for m in sorted(MODS, key=lambda m: m.ARTICLE.get("order", 0)):
     A, missing = m.ARTICLE, set()
     paras = "".join(f"<p>{wrap(t, ALL, missing)}</p>" for t in A["paras"])
-    sp = "".join(f'<li>{wrap(q, ALL, missing)}<div class="rec"><button class="recbtn">🎙 Record my answer</button><audio controls hidden></audio></div></li>' for q in A["speaking"])
+    TIMED = rd("src", "timed.html")
+    if A.get("timed"):
+        sp = "".join(f'<li class="tq" data-i="{i}" data-q="{H.escape(q, True)}">{wrap(q, ALL, missing)}<div class="tbar"><button class="tgo">▶ Start · {A["timed"]} s</button><span class="tcount">{A["timed"] // 60}:{A["timed"] % 60:02d}</span><div class="tprog"><i></i></div></div><div class="tst"></div><div class="tpb"></div><button class="tsend" hidden>📩 Send this answer</button></li>' for i, q in enumerate(A["speaking"]))
+    else:
+        sp = "".join(f'<li>{wrap(q, ALL, missing)}<div class="rec"><button class="recbtn">🎙 Record my answer</button><audio controls hidden></audio></div></li>' for q in A["speaking"])
     src = " · ".join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in A["sources"])
     tl = "".join(f"<div><b>{H.escape(a)}</b>{H.escape(b)}</div>" for a, b in A["timeline"])
     hero = rd("src", "hero", A["hero"] + ".svg")
     rep = {"__CSS__": CSS, "__TITLE__": H.escape(A["title"]), "__TAG__": A["tag"], "__BODY__": "t-" + A["theme"], "__H1__": A["h1"], "__LEDE__": H.escape(A["intro"]),
-           "__LEVEL__": A["level"], "__WORDS__": str(len(" ".join(A["paras"]).split())), "__HERO__": hero, "__TIMELINE__": tl, "__RULES__": A.get("rules", ""),
+           "__LEVEL__": A["level"], "__WORDS__": str(len(" ".join(A["paras"]).split())), "__HERO__": hero, "__TIMELINE__": tl, "__RULES__": A.get("rules", ""), "__SCHEDULE__": A.get("schedule", ""), "__TIMEDJS__": TIMED.replace("__SECS__", str(A.get("timed", 90))) if A.get("timed") else rd("src", "plain.html"),
            "__CARDLABEL__": H.escape(A["cardlabel"]), "__PARAS__": paras, "__SPEAK__": sp, "__SOURCES__": src}
     html = PAGE
     for k, v in rep.items(): html = html.replace(k, v)

@@ -84,12 +84,48 @@ body.t-cipher h1{font:800 clamp(38px,7vw,78px)/1 'JetBrains Mono','Space Grotesk
 body.t-cipher article.paper{box-shadow:none;border:1px solid var(--faint)}
 body.t-cipher article.paper p:first-child::first-letter{font-family:'JetBrains Mono',monospace}
 body.t-cipher section.box h2{font-family:'JetBrains Mono',monospace}
+/* Murkoff theme */
+body.t-murkoff{--bg:#0d0d0b;--paper:#161612;--ink:#ecebe4;--soft:#9b9a8e;--line:#2c2b22;--faint:rgba(236,235,228,.12);--accent:#f2c200;--accent-ink:#111;--mark:rgba(70,227,160,.18);--hl:#ffb02e;--banner:#20200f;--bannerink:#e8e3b8;--btn:#f2c200;--btnink:#111;--sheet:#1d1d17;--sheetink:#ecebe4;--cardlabel:#f2c200;--cardlabelink:#111}
+body.t-murkoff{background:radial-gradient(ellipse at 80% -10%,#2a2608 0,var(--bg) 55%) fixed}
+body.t-murkoff .pill{background:var(--accent);color:#111;border:0}
+body.t-murkoff .pill::before{background:#111}
+body.t-murkoff h1{font:800 clamp(46px,9vw,104px)/.92 'Space Grotesk',sans-serif;text-transform:uppercase;letter-spacing:-.02em}
+body.t-murkoff article.paper{box-shadow:none;border:1px solid var(--faint)}
+body.t-murkoff mark.g{background:rgba(70,227,160,.14);border-bottom-color:#46e3a0}
+body.t-murkoff .banner{background-image:repeating-linear-gradient(45deg,#f2c200 0 10px,#111 10px 20px);background-size:100% 6px;background-repeat:no-repeat;background-position:top}
+body.t-murkoff section.box h2,body.t-murkoff .sch h2{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.02em}
+.nw{background:rgba(242,194,0,.22);border-bottom:2px solid #f2c200;border-radius:3px;padding:0 2px}
+.sch{margin:22px 0;background:var(--paper);border:1px solid var(--faint);border-radius:16px;padding:18px 20px}
+.sch h2{font:800 26px 'Space Grotesk',sans-serif;margin:0 0 4px}
+.schsub{margin:0 0 12px;color:var(--soft);font-size:14.5px}
+ol.blocks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+ol.blocks li{border:1px solid var(--faint);border-radius:12px;background:rgba(255,255,255,.02)}
+ol.blocks li.done{opacity:.55}
+ol.blocks li.done .bt b{text-decoration:line-through}
+ol.blocks label{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;cursor:pointer}
+ol.blocks input{margin-top:5px;width:19px;height:19px;accent-color:var(--accent);flex:none}
+.tm{flex:none;min-width:58px;font:700 13px 'JetBrains Mono',monospace;color:var(--accent-ink);background:var(--accent);border-radius:6px;padding:3px 8px;text-align:center;margin-top:1px}
+.bt b{display:block;font-size:16px}.bt{font-size:14.5px;color:var(--soft)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px}
+.week div{border:1px solid var(--faint);border-radius:10px;padding:8px 6px;text-align:center;font-size:12.5px;color:var(--soft)}
+.week b{display:block;color:var(--ink);font:800 13px 'Space Grotesk',sans-serif}
+.week .today{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}.week .today b{color:var(--accent-ink)}
+li.tq .tbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.tcount{font:800 30px 'JetBrains Mono',monospace;min-width:64px}
+.tprog{flex:1;min-width:120px;height:8px;background:var(--faint);border-radius:6px;overflow:hidden}.tprog i{display:block;height:100%;width:0;background:var(--accent)}
+.tgo.on{background:#d62d20;color:#fff;animation:pulse 1s infinite}
+.tst{margin-top:8px;font-size:14.5px;color:var(--soft)}
+.tpb audio{width:100%;margin-top:8px}
+.tsend{margin-top:10px}
+li.tq.sent .tsend{opacity:.6}
+@media(max-width:560px){.week{grid-template-columns:repeat(4,1fr)}.tm{min-width:52px}}
 </style></head><body class="t-paper">
 <div class="wrap" style="max-width:760px">
 <span class="pill">Reading Room</span>
 <h1 style="font-size:clamp(38px,8vw,64px)">Read it. <em>Say it.</em></h1>
 <p class="lede">Short articles with tap-to-translate words, grammar to notice, and questions to answer out loud.</p>
 <a class="card" href="articles/anna-first-conference/index.html"><span class="lv">B2–C1</span><h2>Anna&#x27;s First Conference</h2><p>A story about a first big talk abroad. Translate it sentence by sentence and use your new words and constructions.</p><small>Translate · RU → EN · 6 December 2026</small></a>
+<a class="card" href="articles/outlast-trials/index.html"><span class="lv">C1</span><h2>The Outlast Trials</h2><p>A giant corporation, a false promise and a new hound that never stops hunting: inside The Outlast Trials.</p><small>Gaming · Horror · Season 8 · 12 December 2026</small></a>
 <a class="card" href="articles/zodiac-killer/index.html"><span class="lv">C1</span><h2>The Killer Who Wrote in Code</h2><p>He sent coded letters to the press, taunted the police and vanished. After more than fifty years, the Zodiac is still free.</p><small>True crime · The Zodiac · 23 November 2026</small></a>
 <a class="card" href="articles/somerton-man/index.html"><span class="lv">C1</span><h2>The Man Who Left No Name</h2><p>A well-dressed stranger, a torn scrap of paper and a code nobody has cracked: the Somerton Man.</p><small>True crime · Case file · 21 November 2026</small></a>
 <a class="card" href="articles/isaac-goes-online/index.html"><span class="lv">B2</span><h2>Isaac Goes Online on Consoles</h2><p>The Binding of Isaac: Repentance+ Online arrives on PS5, Xbox and Switch 2 on November 19.</p><small>Gaming news · Nov 2026 · 13 November 2026</small></a>

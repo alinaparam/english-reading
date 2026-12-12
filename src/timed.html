@@ -1,0 +1,51 @@
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js"></script>
+<script>
+(function(){
+var SECS=__SECS__,PREP=5,URL_="https://script.google.com/macros/s/AKfycbz7Rx8FBurFPPhw6OGaLfeUcIEJfpUE8ZE5pBdfu_Bn5g98N1me35lxyk5-n-wmnZCVSw/exec",KEY="hmw-voice-7r4k",STUDENT="Алина (Reading Room)";
+var $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var fmt=function(t){t=Math.max(0,Math.ceil(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+/* schedule: tick boxes (remembered per day), highlight today in the week strip */
+var day=new Date().toISOString().slice(0,10),SK='sched-'+location.pathname+day;
+var ticks={};try{ticks=JSON.parse(localStorage.getItem(SK)||'{}')}catch(e){}
+$$('.sch input[type=checkbox]').forEach(function(c,i){c.checked=!!ticks[i];c.closest('li').classList.toggle('done',c.checked);
+ c.onchange=function(){ticks[i]=c.checked;c.closest('li').classList.toggle('done',c.checked);try{localStorage.setItem(SK,JSON.stringify(ticks))}catch(e){};var n=$$('.sch input:checked').length,t=$$('.sch input[type=checkbox]').length;var m=document.getElementById('schmsg');if(m)m.textContent=n+' / '+t+' blocks done'+(n==t?' · trial complete ✓':'');};});
+var m0=document.getElementById('schmsg');if(m0){var n0=$$('.sch input:checked').length;m0.textContent=n0+' / '+$$('.sch input[type=checkbox]').length+' blocks done';}
+var wd=(new Date().getDay()+6)%7;var wk=$$('.week div')[wd];if(wk)wk.classList.add('today');
+/* mp3 encoder */
+function enc(f,inRate){var rate=22050,r=inRate/rate,n=Math.floor(f.length/r),pcm=new Int16Array(n);
+ for(var i=0;i<n;i++){var x=i*r,j=Math.floor(x),t=x-j,v=(f[j]||0)*(1-t)+(f[j+1]||0)*t;pcm[i]=Math.max(-1,Math.min(1,v))*32767;}
+ var e=new lamejs.Mp3Encoder(1,rate,48),out=[];for(var k=0;k<n;k+=1152){var b=e.encodeBuffer(pcm.subarray(k,k+1152));if(b.length)out.push(b);}
+ var z=e.flush();if(z.length)out.push(z);return new Blob(out,{type:'audio/mpeg'});}
+var b64=function(blob){return new Promise(function(r){var fr=new FileReader();fr.onload=function(){r(fr.result.split(',')[1])};fr.readAsDataURL(blob)})};
+var cur=null,TOTAL=$$('.tq').length;
+$$('.tq').forEach(function(box){
+ var go=box.querySelector('.tgo'),cnt=box.querySelector('.tcount'),bar=box.querySelector('.tprog i'),st=box.querySelector('.tst'),pb=box.querySelector('.tpb'),snd=box.querySelector('.tsend'),mp3=null,idx=+box.dataset.i;
+ go.onclick=async function(){
+  if(cur&&cur.box===box){cur.stop();return;}
+  if(cur)cur.stop();
+  var AC=window.AudioContext||window.webkitAudioContext,ac=new AC();try{await ac.resume()}catch(e){}
+  var stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){ac.close();st.textContent='⚠️ Microphone is blocked. Allow it in the browser and try again.';return;}
+  var src=ac.createMediaStreamSource(stream),proc=ac.createScriptProcessor(4096,1,1),mute=ac.createGain(),chunks=[],rec=false,done=false;
+  mute.gain.value=0;proc.onaudioprocess=function(e){if(rec)chunks.push(new Float32Array(e.inputBuffer.getChannelData(0)))};
+  src.connect(proc);proc.connect(mute);mute.connect(ac.destination);
+  pb.innerHTML='';snd.hidden=true;box.classList.remove('done','sent');
+  var t0=Date.now(),iv=null,prep=null;
+  var finish=function(){if(done)return;done=true;clearInterval(prep);clearInterval(iv);cur=null;try{src.disconnect();proc.disconnect();mute.disconnect()}catch(e){}
+   stream.getTracks().forEach(function(t){t.stop()});var rin=ac.sampleRate;ac.close&&ac.close();
+   go.classList.remove('on');go.textContent='↻ Again · '+SECS+' s';cnt.textContent=fmt(SECS);bar.style.width='0';st.textContent='Processing…';
+   setTimeout(function(){try{var len=0;chunks.forEach(function(c){len+=c.length});var f=new Float32Array(len),o=0;chunks.forEach(function(c){f.set(c,o);o+=c.length});
+    if(len<rin*1){st.textContent='⚠️ Too short. Try again.';return;}
+    mp3=enc(f,rin);box.classList.add('done');st.textContent='✓ Recorded ('+fmt(len/rin)+'). Listen to yourself, then send it:';
+    var a=document.createElement('audio');a.controls=true;a.src=URL.createObjectURL(mp3);pb.innerHTML='';pb.appendChild(a);snd.hidden=false;snd.disabled=false;snd.textContent='📩 Send this answer';}
+    catch(e){st.textContent='⚠️ Could not save the recording. Try again.'}},50);};
+  cur={stop:finish,box:box};go.classList.add('on');
+  var left=PREP;st.textContent='Get ready…';cnt.textContent='0:0'+left;go.textContent='■ Stop';bar.style.width='0';
+  prep=setInterval(function(){left--;if(left>0){cnt.textContent='0:0'+left;return;}clearInterval(prep);rec=true;t0=Date.now();st.textContent='Recording… speak!';
+   iv=setInterval(function(){var el=(Date.now()-t0)/1000;cnt.textContent=fmt(SECS-el);bar.style.width=Math.min(100,el/SECS*100)+'%';if(el>=SECS)finish();},200);},1000);
+ };
+ snd.onclick=async function(){if(!mp3)return;snd.disabled=true;snd.textContent='Sending…';
+  try{await fetch(URL_+'?voice=1',{method:'POST',mode:'no-cors',body:JSON.stringify({k:KEY,student:STUDENT,n:idx+1,total:TOTAL,q:box.dataset.q,audio:await b64(mp3)})});box.classList.add('sent');snd.textContent='Sent ✓';}
+  catch(e){snd.disabled=false;snd.textContent='Could not send. Tap to retry';}};
+});
+})();
+</script>
