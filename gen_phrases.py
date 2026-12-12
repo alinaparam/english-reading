@@ -15,6 +15,9 @@ def pieces(t):
     return out
 info = []
 for i, t in enumerate(M.PHRASES, 1):
+    out0 = os.path.join(A, f'ph{i}.mp3')
+    if os.path.exists(out0):
+        d0 = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', out0], capture_output=True, text=True).stdout); info.append({'text': t, 'file': f'ph{i}.mp3', 'dur': round(d0, 1)}); continue
     wavs = []
     for p in pieces(t):
         w = m.generate(p, exaggeration=0.65, cfg_weight=0.45, audio_prompt_path=REF).cpu(); wavs += [w, torch.zeros(1, int(m.sr * 0.06))]

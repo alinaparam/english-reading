@@ -7,4 +7,6 @@ PHRASES = [
  "What I admire most about Red Barrels is that such a lean studio managed to build a world this terrifying, and never before have I played a horror game that made me laugh and scream within the same minute.",
  "Only after you have survived a few nights do you realise that the scariest thing in that facility is not the monsters at all, it is the friendly voice on the speakers telling you that everything is perfectly under control.",
  "It is essential that you stay calm, it is vital that you keep moving, and if you ever find yourself alone in a dark corridor with something hunting you, remember that a clear head will always take you further than a fast pair of legs.",
+ "The more I think about the ending, the less I understand it, and I suspect that was the plan all along, because a story that is ambiguous gives every player a reason to argue, to guess, and to keep talking about it for years.",
+ "Whether you play alone or with three friends, remember that every mistake teaches you something, so if the trial goes wrong, take a breath, learn from it, and go back in, because a little nerve and a lot of patience will get you through almost anything.",
 ]
