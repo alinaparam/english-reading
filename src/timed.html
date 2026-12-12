@@ -10,6 +10,7 @@ var ticks={};try{ticks=JSON.parse(localStorage.getItem(SK)||'{}')}catch(e){}
 $$('.sch input[type=checkbox]').forEach(function(c,i){c.checked=!!ticks[i];c.closest('li').classList.toggle('done',c.checked);
  c.onchange=function(){ticks[i]=c.checked;c.closest('li').classList.toggle('done',c.checked);try{localStorage.setItem(SK,JSON.stringify(ticks))}catch(e){};var n=$$('.sch input:checked').length,t=$$('.sch input[type=checkbox]').length;var m=document.getElementById('schmsg');if(m)m.textContent=n+' / '+t+' blocks done'+(n==t?' · trial complete ✓':'');};});
 var m0=document.getElementById('schmsg');if(m0){var n0=$$('.sch input:checked').length;m0.textContent=n0+' / '+$$('.sch input[type=checkbox]').length+' blocks done';}
+var sd=document.querySelector('details.sch');if(sd&&innerWidth<760)sd.open=false;
 var wd=(new Date().getDay()+6)%7;var wk=$$('.week div')[wd];if(wk)wk.classList.add('today');
 /* mp3 encoder */
 function enc(f,inRate){var rate=22050,r=inRate/rate,n=Math.floor(f.length/r),pcm=new Int16Array(n);

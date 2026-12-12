@@ -1,0 +1,19 @@
+<script>
+(function(){
+/* shadowing phrases */
+var fmt=function(t){t=Math.max(0,t|0);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')},rate=1,cards=[].slice.call(document.querySelectorAll('.ph'));
+cards.forEach(function(c){
+ var au=new Audio(c.dataset.src),pl=c.querySelector('.phplay'),sk=c.querySelector('.phsk'),tm=c.querySelector('.phtm'),lp=c.querySelector('.phloop'),cn=c.querySelector('.phcnt'),loop=false,count=0;
+ au.preload='metadata';c._au=au;
+ var upd=function(){var d=au.duration||1;sk.value=au.currentTime/d*1000;tm.textContent=fmt(au.currentTime)+' / '+fmt(d)};
+ au.ontimeupdate=upd;au.onloadedmetadata=upd;
+ au.onplay=function(){pl.textContent='❚❚ Pause';c.classList.add('on')};
+ au.onpause=function(){pl.textContent='▶ Play';c.classList.remove('on')};
+ au.onended=function(){count++;cn.textContent=count+'×';if(loop){au.currentTime=0;au.playbackRate=rate;au.play()}else{pl.textContent='▶ Play';c.classList.remove('on')}};
+ pl.onclick=function(){if(au.paused){cards.forEach(function(o){if(o._au!==au)o._au.pause()});au.playbackRate=rate;au.preservesPitch=true;au.play()}else au.pause()};
+ sk.oninput=function(){if(au.duration)au.currentTime=sk.value/1000*au.duration};
+ lp.onclick=function(){loop=!loop;lp.classList.toggle('on',loop)};
+});
+[].slice.call(document.querySelectorAll('.speeds button')).forEach(function(b){b.onclick=function(){rate=+b.dataset.r;cards.forEach(function(c){c._au.playbackRate=rate});[].slice.call(document.querySelectorAll('.speeds button')).forEach(function(x){x.classList.toggle('on',x===b)})}});
+})();
+</script>

@@ -41,30 +41,27 @@ for m in sorted(MODS, key=lambda m: m.ARTICLE.get("order", 0)):
            "__LEVEL__": A["level"], "__WORDS__": str(len(" ".join(A["paras"]).split())), "__HERO__": hero, "__TIMELINE__": tl, "__RULES__": A.get("rules", ""), "__SCHEDULE__": A.get("schedule", ""), "__TIMEDJS__": TIMED.replace("__SECS__", str(A.get("timed", 90))) if A.get("timed") else rd("src", "plain.html"),
            "__CARDLABEL__": H.escape(A["cardlabel"]), "__PARAS__": paras, "__SPEAK__": sp, "__SOURCES__": src}
     html = PAGE
-    if A.get("layout") == "sage":
-        html = rd("src", "page_sage.html"); rep["__CSS__"] = rd("src", "sage.css")
-        paras = ""
-        for t in A["paras"]:
-            if t.startswith("FIG:"):
-                f, cap = t[4:].split("|", 1); paras += f'<figure><img src="img/{f}" alt="" loading="lazy"><figcaption>{H.escape(cap)}</figcaption></figure>'
-            else: paras += f"<p>{wrap(t, ALL, missing)}</p>"
-        rep["__PARAS__"] = paras
-        rep["__WORDS__"] = str(len(" ".join(t for t in A["paras"] if not t.startswith("FIG:")).split()))
-        rep["__HEROIMG__"] = f'<div class="heroimg"><img src="img/{A["heroimg"]}" alt=""></div><p class="credit">{H.escape(A.get("herocap", ""))}</p>' if A.get("heroimg") else ""
-        pj = os.path.join(ROOT, "articles", A["slug"], "audio", "phrases.json"); sh = ""
-        if os.path.exists(pj):
-            P = json.load(open(pj, encoding="utf-8")); phc = ""
-            for n, it in enumerate(P, 1):
-                phc += (f'<div class="ph" data-src="audio/{it["file"]}"><div class="phn">{n}</div><div class="phb"><p>{H.escape(it["text"])}</p>'
-                          f'<div class="phc"><button class="phplay">▶ Play</button><input class="phsk" type="range" min="0" max="1000" value="0"><span class="phtm">0:00 / {int(it["dur"]) // 60}:{int(it["dur"]) % 60:02d}</span>'
-                          f'<button class="phloop" title="Repeat this phrase">↻ Loop</button><span class="phcnt"></span></div></div></div>')
-            sh = (f'<section class="shadow" id="shadow"><h2>Shadowing · {len(P)} long phrases</h2><p class="sub">{H.escape(A.get("shadowsub", ""))}</p>'
-                  f'<div class="speeds"><span>Speed:</span><button data-r="0.85">0.85×</button><button data-r="1" class="on">1× fast</button><button data-r="1.15">1.15×</button></div>'
-                  f'<div class="phs">{phc}</div></section>')
-        rep["__SHADOW__"] = sh
-        for k, v in rep.items(): html = html.replace(k, v)
-    else:
-        for k, v in rep.items(): html = html.replace(k, v)
+    figs = ""
+    pp = ""
+    for t in A["paras"]:
+        if t.startswith("FIG:"):
+            f, cap = t[4:].split("|", 1); pp += f'<figure><img src="img/{f}" alt="" loading="lazy"><figcaption>{H.escape(cap)}</figcaption></figure>'
+        else: pp += f"<p>{wrap(t, ALL, missing)}</p>"
+    rep["__PARAS__"] = pp
+    rep["__WORDS__"] = str(len(" ".join(t for t in A["paras"] if not t.startswith("FIG:")).split()))
+    pj = os.path.join(ROOT, "articles", A["slug"], "audio", "phrases.json"); sh = ""; shjs = ""
+    if os.path.exists(pj):
+        P = json.load(open(pj, encoding="utf-8")); phc = ""
+        for n, it in enumerate(P, 1):
+            phc += (f'<div class="ph" data-src="audio/{it["file"]}"><div class="phn">{n}</div><div class="phb"><p>{H.escape(it["text"])}</p>'
+                    f'<div class="phc"><button class="phplay">▶ Play</button><input class="phsk" type="range" min="0" max="1000" value="0"><span class="phtm">0:00 / {int(it["dur"]) // 60}:{int(it["dur"]) % 60:02d}</span>'
+                    f'<button class="phloop" title="Repeat this phrase">↻ Loop</button><span class="phcnt"></span></div></div></div>')
+        sh = (f'<section class="shadow" id="shadow"><h2>Shadowing · {len(P)} long phrases</h2><p class="sub">{H.escape(A.get("shadowsub", ""))}</p>'
+              f'<div class="speeds"><span>Speed:</span><button data-r="0.85">0.85×</button><button data-r="1" class="on">1× fast</button><button data-r="1.15">1.15×</button></div>'
+              f'<div class="phs">{phc}</div></section>')
+        shjs = rd("src", "shadowjs.html")
+    rep["__SHADOW__"] = sh; rep["__SHADOWJS__"] = shjs
+    for k, v in rep.items(): html = html.replace(k, v)
     d = os.path.join(ROOT, "articles", A["slug"]); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(html)
     cards.append(f'<a class="card" href="articles/{A["slug"]}/index.html"><span class="lv">{A["level"]}</span><h2>{H.escape(A["title"])}</h2><p>{H.escape(A["intro"])}</p><small>{A["tag"]} · {A["date"]}</small></a>')

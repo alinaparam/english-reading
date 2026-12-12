@@ -119,6 +119,49 @@ li.tq .tbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:1
 .tsend{margin-top:10px}
 li.tq.sent .tsend{opacity:.6}
 @media(max-width:560px){.week{grid-template-columns:repeat(4,1fr)}.tm{min-width:52px}}
+/* Clinic theme (soft cream + sage + dusty coral) */
+body.t-clinic{--bg:#f5f1e8;--paper:#fffdf8;--ink:#1f2a2e;--soft:#5d6b6d;--line:#1f2a2e;--faint:rgba(31,42,46,.14);--accent:#c2574a;--accent-ink:#fff;--mark:rgba(106,170,140,.22);--hl:#e8c27a;--banner:#e2efe7;--bannerink:#22423a;--btn:#1f2a2e;--btnink:#fff;--sheet:#1f2a2e;--sheetink:#fffdf8;--cardlabel:#1f2a2e;--cardlabelink:#fff}
+body.t-clinic{background:#f5f1e8 radial-gradient(rgba(31,42,46,.07) 1px,transparent 1.4px) 0 0/22px 22px}
+body.t-clinic .pill{background:#fffdf8;color:#1f2a2e;border:2px solid #1f2a2e;box-shadow:4px 4px 0 var(--accent);letter-spacing:.1em}
+body.t-clinic .pill::before{background:var(--accent)}
+body.t-clinic h1{font:800 clamp(44px,7.6vw,92px)/.98 'Newsreader',Georgia,serif;letter-spacing:-.03em}
+body.t-clinic h1 em{font-style:italic;color:var(--accent)}
+body.t-clinic .heroart svg{max-width:420px;filter:none}
+body.t-clinic .banner{border-left-color:#6aaa8c}
+body.t-clinic article.paper p:first-child::first-letter{font-family:'Newsreader',serif;color:var(--accent)}
+body.t-clinic mark.g{background:rgba(106,170,140,.2);border-bottom-color:#5a9e80}
+body.t-clinic .nw{background:#f6e3b4;border-bottom:2px solid #e0b251}
+body.t-clinic section.box h2,body.t-clinic .sch>summary .h,body.t-clinic .shadow h2{font-family:'Newsreader',Georgia,serif;font-weight:800}
+.tl:empty{display:none}
+article.paper figure{margin:26px 0}
+article.paper figure img{width:100%;border-radius:14px;display:block;aspect-ratio:5/3;object-fit:cover;border:1px solid var(--faint)}
+article.paper figcaption{font:400 12.5px 'Inter',sans-serif;color:var(--soft);margin-top:6px}
+details.sch{background:var(--paper);border:1px solid var(--faint);border-radius:16px;padding:16px 20px;margin:18px 0}
+details.sch>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+details.sch>summary::-webkit-details-marker{display:none}
+details.sch>summary .h{font:800 26px 'Space Grotesk',sans-serif}
+details.sch>summary::after{content:'−';color:var(--accent);font-size:24px;font-weight:700}
+details.sch:not([open])>summary::after{content:'+'}
+@media(min-width:760px){ol.blocks{grid-template-columns:1fr 1fr}}
+/* shadowing phrases */
+.shadow{background:var(--sheet);color:var(--sheetink);border-radius:18px;padding:20px 22px;margin:22px 0}
+.shadow h2{font:800 26px 'Space Grotesk',sans-serif;margin:0}
+.shadow .sub{opacity:.75;margin:4px 0 14px;font-size:14.5px}
+.speeds{display:flex;gap:6px;align-items:center;margin:0 0 14px;font-size:13px;opacity:.95}
+.speeds button{font:600 12.5px 'Inter',sans-serif;border:1px solid rgba(255,255,255,.35);background:transparent;color:inherit;border-radius:20px;padding:5px 11px;cursor:pointer}
+.speeds button.on{background:#fffdf8;color:#1f2a2e;border-color:#fffdf8}
+.phs{display:grid;gap:12px}
+.ph{display:flex;gap:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px}
+.ph.on{border-color:var(--hl);background:rgba(255,255,255,.12)}
+.phn{flex:none;width:30px;height:30px;border-radius:50%;background:var(--hl);color:#1f2a2e;display:grid;place-items:center;font:800 15px 'Space Grotesk',sans-serif}
+.phb{flex:1;min-width:0}
+.phb p{margin:0 0 10px;font:400 clamp(17px,1.9vw,20px)/1.6 'Newsreader',Georgia,serif}
+.phc{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.phc button{background:#fffdf8;color:#1f2a2e;border-radius:999px;padding:7px 14px;font-size:13.5px}
+.phc button.phloop{background:transparent;color:inherit;border:1px solid rgba(255,255,255,.4)}.phc button.phloop.on{background:var(--hl);color:#1f2a2e;border-color:var(--hl)}
+.phsk{flex:1;min-width:110px;accent-color:var(--hl)}
+.phtm{font:500 12.5px 'JetBrains Mono',monospace;opacity:.8}.phcnt{font:700 13px 'Inter',sans-serif;color:var(--hl)}
+li.tq .tbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
 </style></head><body class="t-cipher">
 <div class="wrap">
 <a class="back" href="../../index.html">← all articles</a><br>
@@ -140,6 +183,7 @@ li.tq.sent .tsend{opacity:.6}
 <div class="tl"><div><b>Dec 1968</b>first attack near Benicia</div><div><b>Aug 1969</b>cipher letters to three newspapers</div><div><b>Oct 1969</b>taxi driver shot in San Francisco</div><div><b>Nov 1969</b>the 340-symbol cipher</div><div><b>Dec 2020</b>the 340 cipher is finally cracked</div></div>
 <div class="banner"><span>Нажми на любое слово, чтобы увидеть перевод. Сначала попробуй понять смысл без подсказок.</span></div>
 
+
 <details class="rules" open><summary>Quick refresh: the subjunctive (and two old friends)</summary>
 <h3>1. Mandative subjunctive: base verb, no -s, no tense</h3>
 <p><b>demand / insist / suggest / recommend / propose / request + that + subject + BASE FORM</b>
@@ -158,6 +202,7 @@ li.tq.sent .tsend{opacity:.6}
 <footer>Sources: <a href="https://www.britannica.com/topic/Zodiac-Killer" target="_blank" rel="noopener">Britannica: Zodiac Killer</a> · <a href="https://www.fbi.gov/history/famous-cases/zodiac-killer" target="_blank" rel="noopener">FBI: Zodiac Killer</a> · <a href="https://en.wikipedia.org/wiki/Zodiac_Killer" target="_blank" rel="noopener">Wikipedia: Zodiac Killer</a></footer>
 </div>
 <div class="sheet" id="sh"><div class="en" id="en"></div><div class="ru" id="ru"></div><div class="row"><button id="sp">🔊 Listen</button><button id="sv" class="ghost">☆ Save word</button><button id="x" class="ghost">Close</button></div></div>
+
 
 <script>
 (function(){

@@ -1,0 +1,27 @@
+<svg viewBox="0 0 420 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Patient file with a smiling mask photo, an approved stamp and a capsule">
+<defs><radialGradient id="cg" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#eaf4ee"/><stop offset="1" stop-color="#cfe5da"/></radialGradient>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#1f2a2e" flood-opacity=".18"/></filter></defs>
+<circle cx="210" cy="178" r="165" fill="url(#cg)" stroke="#c5d6cf" stroke-width="10"/>
+<circle cx="210" cy="178" r="150" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+<g filter="url(#sh)">
+<rect x="108" y="58" width="196" height="248" rx="14" fill="#c9a66b" transform="rotate(-4 206 182)"/>
+<rect x="120" y="70" width="176" height="224" rx="8" fill="#fffdf6" transform="rotate(-4 206 182)"/>
+<g transform="rotate(-4 206 182)">
+<rect x="176" y="58" width="64" height="22" rx="6" fill="#4b5a5e"/><circle cx="208" cy="69" r="4" fill="#d9e3df"/>
+<text x="138" y="108" font-family="JetBrains Mono,monospace" font-weight="700" font-size="12" fill="#1f2a2e" letter-spacing="1.5">PATIENT FILE</text>
+<text x="138" y="122" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#6b7a7c">MURKOFF · SINYALA · 1959</text>
+<rect x="138" y="134" width="66" height="78" rx="6" fill="#e6efe9" stroke="#1f2a2e" stroke-width="2"/>
+<circle cx="171" cy="164" r="22" fill="#fffdf6" stroke="#1f2a2e" stroke-width="2"/>
+<circle cx="163" cy="159" r="2.8" fill="#1f2a2e"/><circle cx="179" cy="159" r="2.8" fill="#1f2a2e"/>
+<path d="M159 170q12 12 24 0" fill="none" stroke="#c2574a" stroke-width="3" stroke-linecap="round"/>
+<path d="M146 212q25-26 50 0" fill="#e6efe9" stroke="#1f2a2e" stroke-width="2"/>
+<g stroke="#b9c7c4" stroke-width="3" stroke-linecap="round"><path d="M216 142h62M216 158h62M216 174h44M138 232h140M138 246h110M138 260h126"/></g>
+<text x="216" y="208" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#6b7a7c">SUBJECT 07</text>
+<text x="216" y="220" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#6b7a7c">STATUS: CALM</text>
+</g></g>
+<g transform="rotate(-16 268 250)"><circle cx="268" cy="250" r="40" fill="none" stroke="#c2574a" stroke-width="5" opacity=".9"/><circle cx="268" cy="250" r="33" fill="none" stroke="#c2574a" stroke-width="1.6" opacity=".9"/>
+<text x="268" y="246" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="13" fill="#c2574a" letter-spacing="1">APPROVED</text>
+<text x="268" y="262" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#c2574a">FOR TRIAL</text></g>
+<g transform="rotate(32 94 120)"><rect x="66" y="108" width="56" height="24" rx="12" fill="#fffdf6" stroke="#1f2a2e" stroke-width="2.5"/><path d="M94 108h16a12 12 0 0 1 0 24H94z" fill="#c2574a" stroke="#1f2a2e" stroke-width="2.5"/></g>
+<g transform="rotate(-18 336 86)"><rect x="312" y="76" width="48" height="20" rx="10" fill="#fffdf6" stroke="#1f2a2e" stroke-width="2.2"/><path d="M336 76h14a10 10 0 0 1 0 20h-14z" fill="#8fc2a8" stroke="#1f2a2e" stroke-width="2.2"/></g>
+</svg>
