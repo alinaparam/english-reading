@@ -56,7 +56,7 @@ for m in sorted(MODS, key=lambda m: m.ARTICLE.get("order", 0)):
             phc += (f'<div class="ph" data-src="audio/{it["file"]}"><div class="phn">{n}</div><div class="phb"><p>{H.escape(it["text"])}</p>'
                     f'<div class="phc"><button class="phplay">▶ Play</button><input class="phsk" type="range" min="0" max="1000" value="0"><span class="phtm">0:00 / {int(it["dur"]) // 60}:{int(it["dur"]) % 60:02d}</span>'
                     f'<button class="phloop" title="Repeat this phrase">↻ Loop</button><span class="phcnt"></span></div></div></div>')
-        sh = (f'<section class="shadow" id="shadow"><h2>Shadowing · {len(P)} long phrases</h2><p class="sub">{H.escape(A.get("shadowsub", ""))}</p>'
+        sh = (f'<section class="shadow win" id="shadow"><div class="bar"><i></i><i></i><i></i><span>shadowing.app</span></div><h2>Shadowing · {len(P)} long phrases</h2><p class="sub">{H.escape(A.get("shadowsub", ""))}</p>'
               f'<div class="speeds"><span>Speed:</span><button data-r="0.85">0.85×</button><button data-r="1" class="on">1× fast</button><button data-r="1.15">1.15×</button></div>'
               f'<div class="phs">{phc}</div></section>')
         shjs = rd("src", "shadowjs.html")

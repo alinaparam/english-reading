@@ -1,4 +1,4 @@
-SCHEDULE = """<details class="sch" open><summary><span class="h">Today's trial schedule</span></summary>
+SCHEDULE = """<details class="sch win" open><summary><div class="bar"><i></i><i></i><i></i><span>schedule.app</span></div><span class="h">Today's trial schedule</span></summary>
 <p class="schsub">One daily session · about 50 minutes · tick each block when it is done (<span id="schmsg"></span>)</p>
 <ol class="blocks">
 <li><label><input type="checkbox"><span class="tm">10 min</span><span class="bt"><b>Shadowing</b>Open the <a href="#shadow">5 shadowing phrases</a>, press Loop and repeat each one 8–10 times, one beat behind the speaker. Copy the rhythm, not only the words.</span></label></li>
@@ -11,7 +11,7 @@ SCHEDULE = """<details class="sch" open><summary><span class="h">Today's trial s
 <div class="week"><div><b>Mon</b>cleft</div><div><b>Tue</b>inversion</div><div><b>Wed</b>subjunctive</div><div><b>Thu</b>new words in speech</div><div><b>Fri</b>retell in 1 minute</div><div><b>Sat</b>free talk</div><div><b>Sun</b>review and best answer</div></div>
 </details>"""
 
-RULES = """<details class="rules"><summary>Quick refresh: cleft, inversion, subjunctive</summary>
+RULES = """<details class="rules win"><summary><div class="bar"><i></i><i></i><i></i><span>rules.app</span></div><span class="h">Quick refresh: cleft, inversion, subjunctive</span></summary>
 <h3>1. Cleft sentences: put one idea in the spotlight</h3>
 <p><b>It + be + focus + that / who…</b> <span class="ex">It is his relentless pursuit that makes him terrifying.</span></p>
 <p><b>What + clause + be + focus</b> <span class="ex">What remains ambiguous is who is really in control.</span></p>
