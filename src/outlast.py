@@ -1,7 +1,7 @@
-SCHEDULE = """<section class="sch"><h2>Today's trial schedule</h2>
+SCHEDULE = """<details class="sch card" open><summary><span class="h">Today's trial schedule</span></summary>
 <p class="schsub">One daily session · about 50 minutes · tick each block when it is done (<span id="schmsg"></span>)</p>
 <ol class="blocks">
-<li><label><input type="checkbox"><span class="tm">10 min</span><span class="bt"><b>Warm-up: shadowing</b>Play any US clip and repeat it one second behind the speaker. Copy the rhythm, not only the words.</span></label></li>
+<li><label><input type="checkbox"><span class="tm">10 min</span><span class="bt"><b>Shadowing</b>Open the <a href="#shadow">shadowing phrases</a>, press Loop and repeat each phrase 5–6 times, one beat behind the speaker. Copy the rhythm, not only the words.</span></label></li>
 <li><label><input type="checkbox"><span class="tm">10 min</span><span class="bt"><b>Words: your C1 trainer</b>Open <a href="https://alinaparam.github.io/words/alina-c1/" target="_blank" rel="noopener">My C1 words</a>. Do Cards, then Sentences and Text.</span></label></li>
 <li><label><input type="checkbox"><span class="tm">3 min</span><span class="bt"><b>Rules refresh</b>Open “Quick refresh” below and read the three structures once, slowly.</span></label></li>
 <li><label><input type="checkbox"><span class="tm">10 min</span><span class="bt"><b>Read the article</b>Read it twice. First without tapping, then tap every word you do not know. Yellow words are today's new vocabulary.</span></label></li>
@@ -9,7 +9,7 @@ SCHEDULE = """<section class="sch"><h2>Today's trial schedule</h2>
 <li><label><input type="checkbox"><span class="tm">7 min</span><span class="bt"><b>Listen back and send</b>Listen to your answers, redo the weakest one, then press “Send this answer”. I will check them.</span></label></li>
 </ol>
 <div class="week"><div><b>Mon</b>cleft</div><div><b>Tue</b>inversion</div><div><b>Wed</b>subjunctive</div><div><b>Thu</b>new words in speech</div><div><b>Fri</b>retell in 1 minute</div><div><b>Sat</b>free talk</div><div><b>Sun</b>review and best answer</div></div>
-</section>"""
+</details>"""
 
 RULES = """<details class="rules"><summary>Quick refresh: cleft, inversion, subjunctive</summary>
 <h3>1. Cleft sentences: put one idea in the spotlight</h3>
@@ -25,12 +25,12 @@ RULES = """<details class="rules"><summary>Quick refresh: cleft, inversion, subj
 ARTICLE = {
  "slug": "outlast-trials",
  "order": 4,
- "theme": "murkoff", "hero": "murkoff", "cardlabel": "SUBJECT FILE · SINYALA FACILITY",
- "h1": "Outlast<br><em>Trials</em>",
+ "layout": "sage", "theme": "lavender", "hero": "murkoff", "cardlabel": "", "heroimg": "hero.jpg", "herocap": "Photo: Pinterest",
+ "shadowsub": "Long phrases at a fast American pace. Press Loop and say each phrase out loud together with the voice, 5 or 6 times, copying the rhythm. That is your 10 minutes.",
+ "h1": "The Outlast <em>Trials</em>",
  "timed": 90,
  "schedule": SCHEDULE,
  "rules": RULES,
- "timeline": [["1959", "the story is set at the height of the Cold War"], ["Trial 1", "volunteers are tricked and locked in Sinyala"], ["Up to 4", "players can survive together"], ["8 Dec 2026", "Season 8: Project Cerberus"], ["New", "Whitehorn and the Mongrel"]],
  "title": "The Outlast Trials",
  "date": "12 December 2026",
  "level": "C1",
@@ -38,9 +38,12 @@ ARTICLE = {
  "intro": "A giant corporation, a false promise and a new hound that never stops hunting: inside The Outlast Trials.",
  "paras": [
   "The Outlast Trials is a horror game in which [[it is not weapons that save you, but]] your {{nerve}}. It was made by Red Barrels, a famously {{lean}} Canadian studio, and it is a prequel to the first two Outlast games. The story takes place in 1959, at the height of the Cold War.",
+  "FIG:murkoff.jpg|A clean, cheerful office: the kind of face a company like Murkoff wants you to see. Photo: Pinterest",
   "You play a Reagent, a test subject of the Murkoff Corporation, a giant {{conglomerate}} that recruited volunteers under the {{pretext}} of a helpful medical programme. [[What the volunteers did not know was that]] they would be locked inside the Sinyala Facility in Arizona and pushed through brutal “trials”. [[Hardly had the first trial begun when]] it became clear that nobody there wanted to cure anyone.",
   "The trials can be played alone or with up to four people. [[Not only are]] they {{harrowing}}, [[but the whole atmosphere is also]] deeply {{macabre}}, full of dark jokes and cruel experiments. The game never explains everything: [[what remains {{ambiguous}} is]] who is really in control behind the scenes.",
+  "FIG:coop.jpg|Up to four players can team up. It is much easier to stay brave next to friends. Photo: Pinterest",
   "In December 2026 the game received its eighth season, Project Cerberus. It adds two new villains: Prescott Whitehorn, known as the General, and the Mongrel, a former Murkoff employee named Clyde Perry. He was turned into a hunting creature that obeys only his master. [[Never before has]] the game [[offered]] an enemy who works like a {{bloodhound}}: he leaves traps, and if you start bleeding, he finds you.",
+  "FIG:hound.jpg|A bloodhound follows a smell and never gives up, just like the Mongrel. Photo: Pinterest",
   "[[It is his {{relentless}} pursuit that makes]] the Mongrel so frightening. If you get caught, there is no way to negotiate. [[It is essential that]] new players [[stay]] calm and [[work]] together, and [[if I were]] a rookie Reagent, I would insist that my team [[not split]] up. [[I suggest that]] you [[begin]] with friends, because a night with strangers can be a very long one.",
  ],
  "speaking": [
