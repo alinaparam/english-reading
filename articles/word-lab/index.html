@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Word Lab · Reading Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f5f7;--ink:#1d1d1f;--soft:#6e6e73;--line:#d2d2d7;--blue:#0071e3;--blue2:#e8f1fd;--ok:#1d9b4b;--okbg:#e5f6ea;--bad:#d70015;--badbg:#ffe9eb}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.5 -apple-system,BlinkMacSystemFont,'SF Pro Text','Inter','Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 22px 120px}
+.back{font-size:14px;color:var(--blue);text-decoration:none}
+.tag{display:inline-block;margin:14px 0 0;font:600 13px 'Inter',sans-serif;color:var(--soft);letter-spacing:.04em;text-transform:uppercase}
+h1{font:700 clamp(40px,7vw,76px)/1.02 -apple-system,'SF Pro Display','Inter',sans-serif;letter-spacing:-.035em;margin:6px 0 10px}
+h1 span{color:var(--soft)}
+.lede{font-size:clamp(18px,2.4vw,22px);color:var(--soft);max-width:640px;margin:0 0 26px}
+.win{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 18px 40px rgba(0,0,0,.07);overflow:hidden;margin:28px 0}
+.bar{display:flex;align-items:center;gap:8px;height:40px;padding:0 16px;background:linear-gradient(#f6f6f8,#ececf0);border-bottom:1px solid var(--line);position:relative}
+.bar i{width:12px;height:12px;border-radius:50%;display:block;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.14)}
+.bar i:nth-child(1){background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.bar span{position:absolute;left:70px;right:70px;text-align:center;font:600 13px 'Inter',sans-serif;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.body{padding:26px 32px 32px}
+h2{font:700 28px/1.15 -apple-system,'SF Pro Display','Inter',sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+.sub{color:var(--soft);margin:0 0 18px;font-size:15.5px}
+button{font:600 14px 'Inter',-apple-system,sans-serif;border:0;border-radius:999px;padding:9px 18px;background:var(--blue);color:#fff;cursor:pointer}
+button:hover{filter:brightness(1.06)}
+button.ghost{background:#f0f0f3;color:var(--ink)}
+button:disabled{opacity:.5;cursor:default}
+/* sticky toolbar */
+.tools{position:sticky;top:0;z-index:8;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line);padding:10px 32px;margin:0 -32px 18px}
+.count{font:600 14px 'Inter',sans-serif;color:var(--soft);min-width:70px}
+.track{flex:1;min-width:80px;height:6px;border-radius:99px;background:#e8e8ed;overflow:hidden}.track i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
+label.sw{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--soft);cursor:pointer}
+/* lab layout */
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:30px;align-items:start}
+.story h3{font:700 24px 'Newsreader',Georgia,serif;margin:0 0 14px}
+.story p{font:400 clamp(20px,2.1vw,23px)/2.05 'Newsreader',Georgia,serif;margin:0 0 20px}
+.gap{display:inline-block;min-width:118px;height:1.45em;vertical-align:middle;margin:0 2px;padding:0 10px;border-radius:999px;background:#f0f0f3;border:1.5px solid var(--line);font:600 16px/1.35em 'Inter',sans-serif;text-align:center;color:var(--ink);cursor:pointer;transition:.12s}
+.gap.over,.gap.target{background:var(--blue2);border-color:var(--blue)}
+.gap.filled{background:var(--blue2);border-color:var(--blue);color:#0a4a96}
+.gap.ok{background:var(--okbg);border-color:var(--ok);color:#0e6a32;cursor:default}
+.gap.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad);animation:sh .35s}
+@keyframes sh{20%{transform:translateX(-4px)}60%{transform:translateX(4px)}}
+.bank{position:sticky;top:64px;max-height:calc(100vh - 86px);overflow:auto;background:#fbfbfd;border:1px solid var(--line);border-radius:14px;padding:14px}
+.bank h4{margin:0 0 10px;font:700 14px 'Inter',sans-serif;color:var(--soft);text-transform:uppercase;letter-spacing:.05em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:600 14.5px 'Inter',sans-serif;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:manipulation;box-shadow:0 1px 1px rgba(0,0,0,.04)}
+.chip.sel{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip small{display:none;font:400 12px 'Inter',sans-serif;color:var(--soft);margin-top:2px;max-width:230px;white-space:normal}
+.chip.sel small{color:#dbe9ff}
+.showdef .chip{border-radius:14px;padding:8px 14px}.showdef .chip small{display:block}
+.empty{color:var(--soft);font-size:14px}
+.bank.away{display:none}
+.done{display:none;margin:18px 0 0;padding:14px 18px;border-radius:14px;background:var(--okbg);color:#0e6a32;font-weight:600}
+/* translation */
+.sent{padding:20px 0;border-top:1px solid #ececf0}
+.sent:first-of-type{border-top:0}
+.sent .no{font:600 12.5px 'Inter',sans-serif;color:var(--soft);letter-spacing:.04em}
+.sent .tagc{display:inline-block;margin-left:8px;background:var(--blue2);color:#0a4a96;border-radius:999px;padding:2px 10px;font:600 12px 'Inter',sans-serif}
+.sent .ru{font:400 clamp(21px,2.3vw,26px)/1.4 'Newsreader',Georgia,serif;margin:6px 0 12px}
+.rec{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.rec .st{font-size:14px;color:var(--soft)}
+.rec audio{height:38px;max-width:100%}
+.ans{display:none;margin-top:12px;padding:12px 16px;border-radius:12px;background:#f5f5f7;font:400 20px/1.5 'Newsreader',Georgia,serif}
+.ans.show{display:block}
+button.on{background:var(--bad)}
+.sent.sentok .no::after{content:" · sent ✓";color:var(--ok)}
+@media(max-width:900px){
+ .lab{display:block}
+ .bank{position:fixed;left:0;right:0;bottom:0;top:auto;max-height:36vh;border-radius:18px 18px 0 0;z-index:20;box-shadow:0 -10px 30px rgba(0,0,0,.14);background:rgba(251,251,253,.97);backdrop-filter:blur(12px)}
+ .wrap{padding-bottom:260px}
+ .body{padding:20px 18px 26px}.tools{padding:10px 18px;margin:0 -18px 14px}
+ .gap{min-width:96px}
+}
+</style></head><body>
+<div class="wrap">
+<a class="back" href="../../index.html">← all articles</a><br>
+<span class="tag">Word Lab · C1</span>
+<h1>Words in context.<br><span>Then say it out loud.</span></h1>
+<p class="lede">Part 1: put all 31 words from your dictionary into the right place in a story. Part 2: translate 20 sentences with your grammar rules, speaking out loud.</p>
+
+<div class="win"><div class="bar"><i></i><i></i><i></i><span>part 1 · fill the story</span></div><div class="body">
+<h2>Drag every word to its place</h2>
+<p class="sub">Drag a word from the right to a gap. On a phone, tap a word, then tap a gap. Tap a placed word to take it back.</p>
+<div class="tools"><span class="count" id="cnt">0 / 31</span><div class="track"><i id="fill"></i></div><label class="sw"><input type="checkbox" id="defs"> show meanings</label><button id="chk">Check</button><button class="ghost" id="rst">Start over</button></div>
+<div class="lab">
+ <div class="story"><h3>The Case of the Silent Cipher</h3><p>Detective Marta Novak had worked on murder cases for twenty years, and she knew one thing: a <span class="gap" data-a="crucial"></span> clue is often hidden in plain sight. Young officers tend to <span class="gap" data-a="overlook"></span> small details, so Marta would always <span class="gap" data-a="make a point of"></span> reading every report twice.</p><p>On a rainy Monday morning, a call came in. Edgar Vale, a famous businessman, had been found dead in his office at the top of a glass tower. Vale was the head of a huge <span class="gap" data-a="conglomerate"></span> that owned banks, hotels and television channels, and he had many enemies. “Half the city must <span class="gap" data-a="be after"></span> his empire,” said the young officer. “I <span class="gap" data-a="reckon"></span> it was a robbery.”</p><p>Marta shook her head. “Nothing was taken. We cannot <span class="gap" data-a="rule out"></span> a robbery completely, but I doubt it.” Then she noticed a small piece of paper under the keyboard. It was covered in strange symbols: it was a <span class="gap" data-a="cipher"></span>. “This is a <span class="gap" data-a="sophisticated"></span> code,” said the technician. “It was not made by an <span class="gap" data-a="amateur"></span>.” “We need an expert to <span class="gap" data-a="pinpoint"></span> where it comes from, and quickly,” said Marta. “Other lives may be <span class="gap" data-a="at stake"></span>.”</p><p>The next day a night guard described the man he had seen leaving the building at midnight, and an artist drew a <span class="gap" data-a="composite sketch"></span>. The guard himself was a <span class="gap" data-a="nervous wreck"></span>: his hands were shaking and he could <span class="gap" data-a="scarcely"></span> speak. “The night I spent in that building was a <span class="gap" data-a="harrowing"></span> experience,” he whispered. “I have never felt so scared and so sad at the same time.”</p><p>The sketch showed a thin man with a strange, cold smile, and it made everyone who looked at it feel worried and uneasy. It was truly <span class="gap" data-a="disturbing"></span>. Beside the body lay a tiny toy coffin, a <span class="gap" data-a="macabre"></span> little joke about death that made even Marta’s stomach turn. The killer had <span class="gap" data-a="struck"></span> before: three years earlier, in another city, a banker had died in the same way.</p><p>A week later the newspaper received a letter from the killer, but it was <span class="gap" data-a="ambiguous"></span>: some readers thought it was a confession, others thought it was a joke, and nobody could understand it in only one way. Marta did not care. She was <span class="gap" data-a="relentless"></span>. She slept four hours a night, she never got tired, and she followed every lead. Her partner called her a <span class="gap" data-a="bloodhound"></span>, because she never lost a trail.</p><p>The investigation team was <span class="gap" data-a="lean"></span>: only five people, with no extra staff and no extra money. To get inside Vale’s company, Marta entered the building under the <span class="gap" data-a="pretext"></span> of a routine fire inspection, although her real reason was to search his files. It took her weeks to <span class="gap" data-a="get the hang of"></span> the cipher. At first every symbol looked the same, but slowly she learned how to read them. It also took a lot of <span class="gap" data-a="nerve"></span> to go alone into the dark archive in the basement, because she was very scared.</p><p>After two months with no new clues, the chief decided that the case should be <span class="gap" data-a="put on the back burner"></span>. “Find the killer, <span class="gap" data-a="or else"></span> I will find a new detective,” he shouted. Marta did not want to <span class="gap" data-a="come across as"></span> weak in front of him, so she stayed calm and kept working. People have kept secrets <span class="gap" data-a="since the beginning of time"></span>, she thought, but secrets always leave a trail.</p><p>In the spring the killer was finally caught. The case is the most famous of Marta’s career, and <span class="gap" data-a="to this day"></span> young detectives study it.</p><div class="done" id="done">All words are in place. Now read the whole story aloud once, fast. 🎉</div></div>
+ <aside class="bank"><h4>Your words · <span id="left"></span></h4><div class="chips" id="chips"></div></aside>
+</div>
+</div></div>
+
+<div class="win"><div class="bar"><i></i><i></i><i></i><span>part 2 · speak the translation</span></div><div class="body">
+<h2>Translate out loud · 20 sentences</h2>
+<p class="sub">Read the Russian sentence, press Record and say it in English. Listen to yourself, send it to me, then open the model answer to compare.</p>
+<div id="sents"><div class="sent" data-i="0" data-q="Больше всего меня пугает не монстр, а тишина."><div class="no">SENTENCE 1<span class="tagc">cleft</span></div><div class="ru">Больше всего меня пугает не монстр, а тишина.</div><div class="rec"><button class="go">● Record</button><span class="st"></span><span class="pb"></span><button class="send" hidden>📩 Send this answer</button><button class="ghost show">Show model answer</button></div><div class="ans">What scares me most is not the monster but the silence.</div></div><div class="sent" data-i="1" data-q="Именно атмосфера делает эту игру по-настоящему страшной."><div class="no">SENTENCE 2<span class="tagc">cleft</span></div><div class="ru">Именно атмосфера делает эту игру по-настоящему страшной.</div><div class="rec"><button class="go">● Record</button><span class="st"></span><span class="pb"></span><button class="send" hidden>📩 Send this answer</button><button class="ghost show">Show model answer</button></div><div class="ans">It is the atmosphere that makes this game really scary.</div></div><div class="sent" data-i="2" data-q="Шифр нашла Мария, а не детектив."><div class="no">SENTENCE 3<span class="tagc">cleft</span></div><div class="ru">Шифр нашла Мария, а не детектив.</div><div class="rec"><button class="go">● Record</button><span class="st"></span><span class="pb"></span><button class="send" hidden>📩 Send this answer</button><button class="ghost show">Show model answer</button></div><div class="ans">It was Maria who found the cipher, not the detective.</div></div><div class="sent" data-i="3" data-q="Что меня удивило, так это то, как спокойно он говорил."><div class="no">SENTENCE 4<span class="tagc">cleft</span></div><div class="ru">Что меня удивило, так это то, как спокойно он говорил.</div><div class="rec"><button class="go">● Record</button><span class="st"></span><span class="pb"></span><button class="send" hidden>📩 Send this answer</button><button class="ghost show">Show model answer</button></div><div class="ans">What surprised me was how calmly he spoke.</div></div><div class="sent" data-i="4" data-q="Именно в тот вечер всё изменилось."><div class="no">SENTENCE 5<span class="tagc">cleft</span></div><div class="ru">Именно в тот вечер всё изменилось.</div><div class="rec"><button class="go">● Record</button><span class="st"></span><span class="pb"></span><button class="send" hidden>📩 Send this answer</button><button class="ghost show">Show model answer</button></div><div class="ans">It was that evening that everything changed.</div></div><div class="sent" data-i="5" data-q="Чего я не понимаю, так это зачем компании скрывать правду."><div class="no">SENTENCE 6<span class="tagc">cleft</span></div><div class="ru">Чего я не понимаю, так это зачем компании скрывать правду.</div><div class="rec"><button class="go">● Record</button><span class="st"></span><span class="pb"></span><button class="send" hidden>📩 Send this answer</button><button class="ghost show">Show model answer</button></div><div class="ans">What I do not understand is why the company hides the truth.</div></div><div class="sent" data-i="6" data-q="Больше всего меня пугает его неустанная погоня."><div class="no">SENTENCE 7<span class="tagc">cleft + relentless</span></div><div class="ru">Больше всего меня пугает его неустанная погоня.</div><div class="rec"><button class="go">● Record</button><span class="st"></span><span class="pb"></span><button class="send" hidden>📩 Send this answer</button><button class="ghost show">Show model answer</button></div><div class="ans">What frightens me most is his relentless pursuit.</div></div><div class="sent" data-i="7" data-q="Никогда ещё я не видела такой запутанной истории."><div class="no">SENTENCE 8<span class="tagc">inversion: Never have I…</span></div><div class="ru">Никогда ещё я не видела такой запутанной истории.</div><div class="rec"><button class="go">● Record</button><span class="st"></span><span class="pb"></span><button class="send" hidden>📩 Send this answer</button><button class="ghost show">Show model answer</button></div><div class="ans">Never have I seen such an ambiguous story.</div></div><div class="sent" data-i="8" data-q="Едва они вошли в здание, как погас свет."><div class="no">SENTENCE 9<span class="tagc">inversion: Hardly had…</span></div><div class="ru">Едва они вошли в здание, как погас свет.</div><div class="rec"><button class="go">● Record</button><span class="st"></span><span class="pb"></span><button class="send" hidden>📩 Send this answer</button><button class="ghost show">Show model answer</button></div><div class="ans">Hardly had they entered the building when the lights went out.</div></div><div class="sent" data-i="9" data-q="Только после того как мы нашли шифр, мы поняли правду."><div class="no">SENTENCE 10<span class="tagc">inversion: Only after…</span></div><div class="ru">Только после того как мы нашли шифр, мы поняли правду.</div><div class="rec"><button class="go">● Record</button><span class="st"></span><span class="pb"></span><button class="send" hidden>📩 Send this answer</button><button class="ghost show">Show model answer</button></div><div class="ans">Only after we had found the cipher did we understand the truth.</div></div><div class="sent" data-i="10" data-q="Игра не только страшная, но и очень мрачная."><div class="no">SENTENCE 11<span class="tagc">inversion: Not only…</span></div><div class="ru">Игра не только страшная, но и очень мрачная.</div><div class="rec"><button class="go">● Record</button><span class="st"></span><span class="pb"></span><button class="send" hidden>📩 Send this answer</button><button class="ghost show">Show model answer</button></div><div class="ans">Not only is the game scary, but it is also very macabre.</div></div><div class="sent" data-i="11" data-q="Редко какая игра заставляет игрока чувствовать себя таким маленьким."><div class="no">SENTENCE 12<span class="tagc">inversion: Rarely…</span></div><div class="ru">Редко какая игра заставляет игрока чувствовать себя таким маленьким.</div><div class="rec"><button class="go">● Record</button><span class="st"></span><span class="pb"></span><button class="send" hidden>📩 Send this answer</button><button class="ghost show">Show model answer</button></div><div class="ans">Rarely does a game make a player feel so small.</div></div><div class="sent" data-i="12" data-q="Если вы решите попробовать, помните главное правило."><div class="no">SENTENCE 13<span class="tagc">inversion: Should you…</span></div><div class="ru">Если вы решите попробовать, помните главное правило.</div><div class="rec"><button class="go">● Record</button><span class="st"></span><span class="pb"></span><button class="send" hidden>📩 Send this answer</button><button class="ghost show">Show model answer</button></div><div class="ans">Should you decide to try it, remember the golden rule.</div></div><div class="sent" data-i="13" data-q="Только работая в команде, ты можешь выжить."><div class="no">SENTENCE 14<span class="tagc">inversion: Only by…</span></div><div class="ru">Только работая в команде, ты можешь выжить.</div><div class="rec"><button class="go">● Record</button><span class="st"></span><span class="pb"></span><button class="send" hidden>📩 Send this answer</button><button class="ghost show">Show model answer</button></div><div class="ans">Only by working as a team can you survive.</div></div><div class="sent" data-i="14" data-q="Я предлагаю, чтобы вы начали с друзей."><div class="no">SENTENCE 15<span class="tagc">subjunctive: suggest that</span></div><div class="ru">Я предлагаю, чтобы вы начали с друзей.</div><div class="rec"><button class="go">● Record</button><span class="st"></span><span class="pb"></span><button class="send" hidden>📩 Send this answer</button><button class="ghost show">Show model answer</button></div><div class="ans">I suggest that you start with friends.</div></div><div class="sent" data-i="15" data-q="Важно, чтобы каждый игрок оставался спокойным."><div class="no">SENTENCE 16<span class="tagc">subjunctive: it is essential that</span></div><div class="ru">Важно, чтобы каждый игрок оставался спокойным.</div><div class="rec"><button class="go">● Record</button><span class="st"></span><span class="pb"></span><button class="send" hidden>📩 Send this answer</button><button class="ghost show">Show model answer</button></div><div class="ans">It is essential that every player stay calm.</div></div><div class="sent" data-i="16" data-q="Врач настоял, чтобы он отдохнул."><div class="no">SENTENCE 17<span class="tagc">subjunctive: insist that</span></div><div class="ru">Врач настоял, чтобы он отдохнул.</div><div class="rec"><button class="go">● Record</button><span class="st"></span><span class="pb"></span><button class="send" hidden>📩 Send this answer</button><button class="ghost show">Show model answer</button></div><div class="ans">The doctor insisted that he take a rest.</div></div><div class="sent" data-i="17" data-q="Если бы я была детективом, я бы допросила всех."><div class="no">SENTENCE 18<span class="tagc">subjunctive: were</span></div><div class="ru">Если бы я была детективом, я бы допросила всех.</div><div class="rec"><button class="go">● Record</button><span class="st"></span><span class="pb"></span><button class="send" hidden>📩 Send this answer</button><button class="ghost show">Show model answer</button></div><div class="ans">If I were a detective, I would question everyone.</div></div><div class="sent" data-i="18" data-q="Он ведёт себя так, будто знает все ответы."><div class="no">SENTENCE 19<span class="tagc">subjunctive: as if + were/past</span></div><div class="ru">Он ведёт себя так, будто знает все ответы.</div><div class="rec"><button class="go">● Record</button><span class="st"></span><span class="pb"></span><button class="send" hidden>📩 Send this answer</button><button class="ghost show">Show model answer</button></div><div class="ans">He acts as if he knew all the answers.</div></div><div class="sent" data-i="19" data-q="Хотелось бы, чтобы это было правдой."><div class="no">SENTENCE 20<span class="tagc">subjunctive: wish + were</span></div><div class="ru">Хотелось бы, чтобы это было правдой.</div><div class="rec"><button class="go">● Record</button><span class="st"></span><span class="pb"></span><button class="send" hidden>📩 Send this answer</button><button class="ghost show">Show model answer</button></div><div class="ans">I wish it were true.</div></div></div>
+</div></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js"></script>
+<script>
+(function(){
+var WORDS=[{"w": "crucial", "d": "extremely important"}, {"w": "overlook", "d": "to fail to notice something"}, {"w": "reckon", "d": "(informal) to think or believe"}, {"w": "be after", "d": "to want or try to get something"}, {"w": "at stake", "d": "at risk of being lost"}, {"w": "pinpoint", "d": "to find or show exactly"}, {"w": "come across as", "d": "to give a certain impression"}, {"w": "make a point of", "d": "to do something on purpose, as a habit or a rule"}, {"w": "scarcely", "d": "almost not; hardly"}, {"w": "nervous wreck", "d": "a person who is extremely nervous or upset"}, {"w": "rule out", "d": "to decide that something is not possible"}, {"w": "get the hang of", "d": "to learn how to do something"}, {"w": "since the beginning of time", "d": "for as long as the world has existed"}, {"w": "composite sketch", "d": "a drawing of a suspect made from witnesses' descriptions"}, {"w": "put on the back burner", "d": "to delay something because other things are more important now"}, {"w": "sophisticated", "d": "complex and clever, or elegant and stylish"}, {"w": "to this day", "d": "even now, until the present moment"}, {"w": "struck", "d": "past of strike: attacked or hit suddenly"}, {"w": "cipher", "d": "a secret code; a message written in a secret code"}, {"w": "or else", "d": "used to give a warning: if you don't, something bad will happen"}, {"w": "amateur", "d": "a person who does something as a hobby, not as a job"}, {"w": "disturbing", "d": "making you feel worried and upset"}, {"w": "lean", "d": "small and simple, with nothing extra"}, {"w": "nerve", "d": "being brave when you are scared"}, {"w": "conglomerate", "d": "a very big company that owns many smaller companies"}, {"w": "pretext", "d": "a false reason. You say it, but it is not the real reason"}, {"w": "harrowing", "d": "very scary and very sad. It is a hard experience"}, {"w": "relentless", "d": "it never stops. It does not get tired"}, {"w": "ambiguous", "d": "not clear. You can understand it in two ways"}, {"w": "macabre", "d": "scary and strange. It is about death or dead people"}, {"w": "bloodhound", "d": "a dog that finds people by smell. In the text, Clyde is like this dog. He hunts people for his master"}]; /* [{w, d}] */
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var KEY='wordlab-v1',S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var gaps=$$('.gap'),N=gaps.length,bank=$('#chips'),sel=null;
+/* S.p = {gapIndex: word placed}, S.ok = {gapIndex:1} */
+S.p=S.p||{};S.ok=S.ok||{};
+var order=WORDS.map(function(x){return x.w});
+/* stable shuffle */
+(function(){var a=order.slice(),seed=7;function r(){seed=(seed*9301+49297)%233280;return seed/233280}for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}order=a})();
+var def={};WORDS.forEach(function(x){def[x.w]=x.d});
+function placedWords(){var o={};Object.keys(S.p).forEach(function(k){o[S.p[k]]=1});return o}
+function render(){
+  var pw=placedWords();bank.innerHTML='';var left=0;
+  order.forEach(function(w){if(pw[w])return;left++;var c=document.createElement('div');c.className='chip'+(sel===w?' sel':'');c.draggable=true;c.dataset.w=w;c.innerHTML='<span>'+w+'</span><small>'+def[w]+'</small>';bank.appendChild(c)});
+  if(!left)bank.innerHTML='<div class="empty">All words are placed.</div>';
+  $('#left').textContent=left+' left';
+  gaps.forEach(function(g,i){var w=S.p[i];g.className='gap'+(w?' filled':'')+(S.ok[i]?' ok':'')+(sel&&!w?' target':'');g.textContent=w||'';});
+  var okn=Object.keys(S.ok).length;$('#cnt').textContent=okn+' / '+N;$('#fill').style.width=(okn/N*100)+'%';
+  $('#done').style.display=okn===N?'block':'none';
+  $('.bank').closest('.lab').classList.toggle('showdef',$('#defs').checked);
+}
+$('#defs').onchange=render;
+function place(i,w){if(S.ok[i])return;var prev=S.p[i];S.p[i]=w;sel=null;save();render()}
+gaps.forEach(function(g,i){
+  g.onclick=function(){if(S.ok[i])return;if(sel){place(i,sel)}else if(S.p[i]){delete S.p[i];save();render()}};
+  g.ondragover=function(e){e.preventDefault();g.classList.add('over')};
+  g.ondragleave=function(){g.classList.remove('over')};
+  g.ondrop=function(e){e.preventDefault();var w=e.dataTransfer.getData('text/plain');if(w){if(S.ok[i]){return}if(S.p[i]){/*swap back*/}place(i,w)}};
+});
+bank.addEventListener('click',function(e){var c=e.target.closest('.chip');if(!c)return;sel=sel===c.dataset.w?null:c.dataset.w;render()});
+bank.addEventListener('dragstart',function(e){var c=e.target.closest('.chip');if(!c)return;e.dataTransfer.setData('text/plain',c.dataset.w);sel=null});
+$('#chk').onclick=function(){
+  gaps.forEach(function(g,i){var w=S.p[i];if(!w||S.ok[i])return;if(w===g.dataset.a){S.ok[i]=1;}else{g.classList.add('bad');(function(i){setTimeout(function(){delete S.p[i];save();render()},900)})(i)}});
+  save();var okn=Object.keys(S.ok).length;$('#cnt').textContent=okn+' / '+N;$('#fill').style.width=(okn/N*100)+'%';gaps.forEach(function(g,i){if(S.ok[i])g.className='gap ok'});$('#done').style.display=okn===N?'block':'none';
+};
+$('#rst').onclick=function(){S={p:{},ok:{}};sel=null;save();render()};
+render();
+if('IntersectionObserver' in window){new IntersectionObserver(function(en){$('.bank').classList.toggle('away',innerWidth<=900&&!en[0].isIntersecting)},{threshold:0}).observe($('.story'))}
+window.addEventListener('resize',function(){if(innerWidth>900)$('.bank').classList.remove('away')});
+
+/* ---- spoken translation ---- */
+var URL_="https://script.google.com/macros/s/AKfycbz7Rx8FBurFPPhw6OGaLfeUcIEJfpUE8ZE5pBdfu_Bn5g98N1me35lxyk5-n-wmnZCVSw/exec",VK="hmw-voice-7r4k",STUDENT="Алина (Word Lab)";
+var fmt=function(t){t=Math.max(0,Math.floor(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+function enc(f,inRate){var rate=22050,r=inRate/rate,n=Math.floor(f.length/r),pcm=new Int16Array(n);
+ for(var i=0;i<n;i++){var x=i*r,j=Math.floor(x),t=x-j,v=(f[j]||0)*(1-t)+(f[j+1]||0)*t;pcm[i]=Math.max(-1,Math.min(1,v))*32767;}
+ var e=new lamejs.Mp3Encoder(1,rate,48),out=[];for(var k=0;k<n;k+=1152){var b=e.encodeBuffer(pcm.subarray(k,k+1152));if(b.length)out.push(b);}
+ var z=e.flush();if(z.length)out.push(z);return new Blob(out,{type:'audio/mpeg'});}
+var b64=function(blob){return new Promise(function(r){var fr=new FileReader();fr.onload=function(){r(fr.result.split(',')[1])};fr.readAsDataURL(blob)})};
+var cur=null,TOTAL=$$('.sent').length;
+$$('.sent').forEach(function(box){
+ var go=$('.go',box),st=$('.st',box),pb=$('.pb',box),snd=$('.send',box),ans=$('.ans',box),sh=$('.show',box),mp3=null,idx=+box.dataset.i;
+ sh.onclick=function(){ans.classList.toggle('show');sh.textContent=ans.classList.contains('show')?'Hide answer':'Show model answer'};
+ go.onclick=async function(){
+  if(cur&&cur.box===box){cur.stop();return}
+  if(cur)cur.stop();
+  var AC=window.AudioContext||window.webkitAudioContext,ac=new AC();try{await ac.resume()}catch(e){}
+  var stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){ac.close();st.textContent='⚠️ Microphone is blocked. Allow it in the browser and try again.';return}
+  var src=ac.createMediaStreamSource(stream),proc=ac.createScriptProcessor(4096,1,1),mute=ac.createGain(),chunks=[],done=false;
+  mute.gain.value=0;proc.onaudioprocess=function(e){chunks.push(new Float32Array(e.inputBuffer.getChannelData(0)))};
+  src.connect(proc);proc.connect(mute);mute.connect(ac.destination);
+  pb.innerHTML='';snd.hidden=true;box.classList.remove('sentok');
+  var t0=Date.now(),iv=setInterval(function(){var el=(Date.now()-t0)/1000;st.textContent='Recording… '+fmt(el);if(el>=90)finish()},250);
+  function finish(){if(done)return;done=true;clearInterval(iv);cur=null;try{src.disconnect();proc.disconnect();mute.disconnect()}catch(e){}
+   stream.getTracks().forEach(function(t){t.stop()});var rin=ac.sampleRate;ac.close&&ac.close();go.classList.remove('on');go.textContent='↻ Record again';st.textContent='Processing…';
+   setTimeout(function(){try{var len=0;chunks.forEach(function(c){len+=c.length});var f=new Float32Array(len),o=0;chunks.forEach(function(c){f.set(c,o);o+=c.length});
+    if(len<rin*1){st.textContent='⚠️ Too short. Try again.';return}
+    mp3=enc(f,rin);st.textContent='✓ Recorded ('+fmt(len/rin)+'). Listen, then send:';var a=document.createElement('audio');a.controls=true;a.src=URL.createObjectURL(mp3);pb.appendChild(a);snd.hidden=false;snd.disabled=false;snd.textContent='📩 Send this answer'}
+    catch(e){st.textContent='⚠️ Could not save the recording. Try again.'}},50)}
+  cur={stop:finish,box:box};go.classList.add('on');go.textContent='■ Stop';st.textContent='Recording… 0:00';
+ };
+ snd.onclick=async function(){if(!mp3)return;snd.disabled=true;snd.textContent='Sending…';
+  try{await fetch(URL_+'?voice=1',{method:'POST',mode:'no-cors',body:JSON.stringify({k:VK,student:STUDENT,n:idx+1,total:TOTAL,q:box.dataset.q,audio:await b64(mp3)})});box.classList.add('sentok');snd.textContent='Sent ✓'}
+  catch(e){snd.disabled=false;snd.textContent='Could not send. Tap to retry'}};
+});
+})();
+</script></body></html>

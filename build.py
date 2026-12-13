@@ -87,4 +87,5 @@ for p in sorted(glob.glob(os.path.join(ROOT, "src", "tr", "*.py"))):
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(html)
     cards.append(f'<a class="card" href="articles/{T["slug"]}/index.html"><span class="lv">{T["level"]}</span><h2>{H.escape(T["title"])}</h2><p>{H.escape(T["intro"])}</p><small>{T["tag"]} · {T["date"]}</small></a>')
     print(T["slug"], "built,", len(T["items"]), "sentences")
+cards.append('<a class="card" href="articles/word-lab/index.html"><span class="lv">C1</span><h2>Words in context</h2><p>Drag your 31 dictionary words into a story, then translate 20 sentences out loud.</p><small>WORD LAB · 13 December 2026</small></a>')
 open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(LIB.replace("__CSS__", CSS).replace("__CARDS__", "\n".join(reversed(cards))))
