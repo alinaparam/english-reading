@@ -1,0 +1,35 @@
+<svg viewBox="0 0 420 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A snowy mountain slope at night with a torn tent, footprints and a cedar tree">
+<defs>
+<radialGradient id="fs" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#f4f9fe"/><stop offset="1" stop-color="#dcebf8"/></radialGradient>
+<clipPath id="fc"><circle cx="210" cy="180" r="160"/></clipPath>
+<filter id="fsh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#1f4e7a" flood-opacity=".14"/></filter>
+</defs>
+<g filter="url(#fsh)"><circle cx="210" cy="180" r="166" fill="#fff"/><circle cx="210" cy="180" r="160" fill="url(#fs)"/></g>
+<g clip-path="url(#fc)">
+<circle cx="292" cy="92" r="24" fill="#fff" stroke="#cfe3f5" stroke-width="3"/>
+<path d="M40 210 L130 120 L190 175 L250 105 L380 230 L380 360 L40 360z" fill="#e8f2fb"/>
+<path d="M130 120 L112 140 L124 136 L131 146 L140 133 L150 140z M250 105 L232 128 L246 122 L254 134 L262 121 L274 128z" fill="#fff"/>
+<path d="M30 300 Q150 200 400 250 L400 360 L30 360z" fill="#fff"/>
+<path d="M30 300 Q150 200 400 250" fill="none" stroke="#cfe3f5" stroke-width="3"/>
+<g transform="translate(232 222)">
+<path d="M0 30 L34 -6 L68 30z" fill="#fff" stroke="#1f4e7a" stroke-width="3" stroke-linejoin="round"/>
+<path d="M34 -6 L34 30" stroke="#1f4e7a" stroke-width="2"/>
+<path d="M44 6 L52 14 L47 18 L55 26" fill="none" stroke="#3d84c6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-6 31 H76" stroke="#cfe3f5" stroke-width="4" stroke-linecap="round"/>
+</g>
+<g fill="#9cc5ea">
+<ellipse cx="222" cy="262" rx="4" ry="2.4"/><ellipse cx="208" cy="268" rx="4" ry="2.4"/><ellipse cx="194" cy="276" rx="4" ry="2.4"/><ellipse cx="180" cy="282" rx="4" ry="2.4"/><ellipse cx="166" cy="290" rx="4" ry="2.4"/><ellipse cx="152" cy="296" rx="4" ry="2.4"/><ellipse cx="138" cy="304" rx="4" ry="2.4"/>
+<ellipse cx="230" cy="270" rx="4" ry="2.4"/><ellipse cx="216" cy="277" rx="4" ry="2.4"/><ellipse cx="202" cy="284" rx="4" ry="2.4"/><ellipse cx="188" cy="291" rx="4" ry="2.4"/><ellipse cx="174" cy="298" rx="4" ry="2.4"/><ellipse cx="160" cy="305" rx="4" ry="2.4"/>
+</g>
+<g transform="translate(112 232)">
+<path d="M14 70 V40" stroke="#1f4e7a" stroke-width="4" stroke-linecap="round"/>
+<path d="M14 0 L-4 26 H5 L-8 44 H36 L23 26 H32z" fill="#3d84c6"/>
+<path d="M14 0 L-4 26 H5 L-8 44 H36 L23 26 H32z" fill="none" stroke="#1f4e7a" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="40" cy="70" r="5" fill="#f2b366"/><circle cx="40" cy="70" r="9" fill="#f2b366" opacity=".25"/>
+</g>
+<g fill="#fff" opacity=".95"><circle cx="120" cy="80" r="3"/><circle cx="170" cy="64" r="2.4"/><circle cx="340" cy="150" r="2.6"/><circle cx="90" cy="160" r="2.2"/><circle cx="210" cy="96" r="2"/><circle cx="360" cy="200" r="2.2"/><circle cx="70" cy="230" r="2.6"/></g>
+<g fill="#cfe3f5"><circle cx="150" cy="105" r="2.4"/><circle cx="320" cy="60" r="2"/><circle cx="250" cy="70" r="2.4"/></g>
+</g>
+<circle cx="210" cy="180" r="160" fill="none" stroke="#cfe3f5" stroke-width="2"/>
+<g transform="translate(300 268) rotate(-8)"><rect x="0" y="0" width="92" height="40" rx="20" fill="#fff" stroke="#9cc5ea" stroke-width="2"/><text x="46" y="18" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#1f4e7a">−30 °C</text><text x="46" y="31" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#3d84c6">1–2 FEB 1959</text></g>
+</svg>

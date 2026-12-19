@@ -17,12 +17,14 @@ __SHADOW__
 __RULES__
 <div class="cardwrap win"><span class="cardlabel">__CARDLABEL__</span><div class="bar"><i></i><i></i><i></i><span>__CARDLABEL__</span></div><article class="paper" id="art">__PARAS__</article></div>
 <section class="box win"><div class="bar"><i></i><i></i><i></i><span>speaking.app</span></div><h2>Let's talk</h2><ol class="q">__SPEAK__</ol></section>
+__TRANSL__
 <section class="box win"><div class="bar"><i></i><i></i><i></i><span>my-words.app</span></div><h2>My words</h2><div class="saved-list"><div id="sl"></div><div class="row"><button id="cp">Copy for Termin</button> <button id="cl" class="ghost">Clear</button></div></div></section>
 <footer>Sources: __SOURCES__</footer>
 </div>
 <div class="sheet" id="sh"><div class="en" id="en"></div><div class="ru" id="ru"></div><div class="row"><button id="sp">🔊 Listen</button><button id="sv" class="ghost">☆ Save word</button><button id="x" class="ghost">Close</button></div></div>
 __TIMEDJS__
 __SHADOWJS__
+<script>document.querySelectorAll(".trl .show").forEach(function(b){b.onclick=function(){var it=b.closest(".it");it.classList.toggle("open");b.textContent=it.classList.contains("open")?"Hide answer":"Show answer"}});var ab=document.getElementById("trall");if(ab)ab.onclick=function(){var its=document.querySelectorAll(".trl .it"),open=ab.dataset.o!=="1";its.forEach(function(it){it.classList.toggle("open",open);it.querySelector(".show").textContent=open?"Hide answer":"Show answer"});ab.dataset.o=open?"1":"0";ab.textContent=open?"Hide all answers":"Show all answers"}</script>
 <script>
 (function(){
 var sh=document.getElementById('sh'),en=document.getElementById('en'),ru=document.getElementById('ru'),cur=null,KEY='reading-saved';

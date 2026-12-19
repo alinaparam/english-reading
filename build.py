@@ -61,6 +61,12 @@ for m in sorted(MODS, key=lambda m: m.ARTICLE.get("order", 0)):
               f'<div class="phs">{phc}</div></section>')
         shjs = rd("src", "shadowjs.html")
     rep["__SHADOW__"] = sh; rep["__SHADOWJS__"] = shjs
+    tr = ""
+    if A.get("translate"):
+        its = "".join(f'<div class="it"><div class="no">SENTENCE {n}<span class="tg">{H.escape(tg)}</span></div><div class="ru">{H.escape(ru)}</div><button class="ghost show">Show answer</button><div class="en">{H.escape(en)}</div></div>' for n, (ru, tg, en) in enumerate(A["translate"], 1))
+        tr = (f'<section class="box win trl" id="translate"><div class="bar"><i></i><i></i><i></i><span>translate.app</span></div><h2>Translate out loud · {len(A["translate"])} sentences</h2>'
+              f'<p class="sub" style="margin:0 32px 12px">Read the Russian sentence, say it in English out loud, then open the answer and compare.</p><div class="tools2"><button class="ghost" id="trall">Show all answers</button></div>{its}</section>')
+    rep["__TRANSL__"] = tr
     for k, v in rep.items(): html = html.replace(k, v)
     d = os.path.join(ROOT, "articles", A["slug"]); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(html)
